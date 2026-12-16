@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punto Vuela Isla Mayor · Cartelera Digital</title>
+
+    <!-- Iconos de aplicación móvil (Android / iOS) y Favicon enlazados a pv_islamayor.png -->
+    <meta name="theme-color" content="#111111">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PV Isla Mayor">
+    <link rel="icon" type="image/png" href="./pv_islamayor.png">
+    <link rel="apple-touch-icon" href="./pv_islamayor.png">
+    <link id="dynamicManifestLink" rel="manifest" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tipografías corporativas: Montserrat (títulos) e Inter (textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Iconos Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vuelaYellow: '#F3D54E',
+                        vuelaBlack: '#111111',
+                        vuelaWhite: '#FFFFFF',
+                        vuelaLight: '#F7F7F5'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFFFFF;
+            color: #111111;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Transición suave entre diapositivas */
+        @keyframes slideTransition {
+            0% {
+                opacity: 0;
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .slide-animate {
+            animation: slideTransition 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Barra de progreso lineal para el carrusel */
+        @keyframes progressBarFill {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .progress-running {
+            animation-name: progressBarFill;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+        }
+
+        /* Scrollbars discretas */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(17, 17, 17, 0.22);
+            border-radius: 9999px;
+        }
+
+        /* Ajuste a 100vh en pantallas grandes / TV */
+        @media (min-width: 1024px) {
+            .tv-viewport {
+                height: 100vh;
+                max-height: 100vh;
+                overflow: hidden;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-[#111111] antialiased selection:bg-[#F3D54E] selection:text-[#111111]">
+
+    <!-- ======================================================================= -->
+    <!-- VISTA PÚBLICA DE PANTALLA (ORDENADOR / MONITOR / TELEVISIÓN)            -->
+    <!-- ======================================================================= -->
+    <div id="displayScreen" class="tv-viewport min-h-screen flex flex-col justify-between relative bg-white">
+
+        <!-- MARCAS DE AGUA VECTORIALES DE ISLA MAYOR (ARROZALES, AVES Y CANGREJO) -->
+        <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.06]">
+            <!-- Flamenco y Espigas de Arroz (Inferior izquierda) -->
+            <svg class="absolute bottom-6 left-4 w-72 h-72 text-[#111111]" viewBox="0 0 240 240" fill="currentColor">
+                <path d="M98,42 C86,42 80,54 86,65 C92,76 110,82 110,98 C110,110 86,122 74,134 C62,146 74,162 98,162 L106,162 L106,218 L112,218 L112,162 L118,162 L134,188 L114,202 L118,207 L142,189 L124,160 C142,155 152,138 140,126 C128,114 118,110 118,95 C118,75 102,67 97,56 C95,50 99,47 104,48 C108,49 111,54 113,51 C115,49 108,42 98,42 Z"/>
+                <path d="M40,218 Q46,154 28,112 M40,218 Q56,160 52,118" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <ellipse cx="26" cy="108" rx="4" ry="9" transform="rotate(-25 26 108)"/>
+                <ellipse cx="32" cy="124" rx="4" ry="9" transform="rotate(-20 32 124)"/>
+                <ellipse cx="36" cy="140" rx="4" ry="9" transform="rotate(-15 36 140)"/>
+                <ellipse cx="53" cy="114" rx="4" ry="9" transform="rotate(15 53 114)"/>
+                <ellipse cx="51" cy="130" rx="4" ry="9" transform="rotate(10 51 130)"/>
+            </svg>
+
+            <!-- Arrozales y Cangrejo Rojo de las Marismas (Inferior derecha) -->
+            <svg class="absolute bottom-6 right-4 w-80 h-80 text-[#111111]" viewBox="0 0 260 260" fill="currentColor">
+                <path d="M205,240 C205,178 188,128 148,90" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                <ellipse cx="145" cy="87" rx="4.5" ry="10" transform="rotate(-45 145 87)"/>
+                <ellipse cx="157" cy="99" rx="4.5" ry="10" transform="rotate(-40 157 99)"/>
+                <ellipse cx="168" cy="113" rx="4.5" ry="10" transform="rotate(-35 168 113)"/>
+                <ellipse cx="178" cy="128" rx="4.5" ry="10" transform="rotate(-25 178 128)"/>
+                <ellipse cx="138" cy="101" rx="4.5" ry="9" transform="rotate(-65 138 101)"/>
+                <ellipse cx="150" cy="115" rx="4.5" ry="9" transform="rotate(-60 150 115)"/>
+                <ellipse cx="161" cy="130" rx="4.5" ry="9" transform="rotate(-55 161 130)"/>
+
+                <g transform="translate(58, 155) scale(0.92)">
+                    <ellipse cx="50" cy="55" rx="14" ry="22"/>
+                    <path d="M40,75 L60,75 L64,95 L36,95 Z"/>
+                    <path d="M36,95 L64,95 L68,105 L55,102 L50,107 L45,102 L32,105 Z"/>
+                    <path d="M40,38 C25,28 22,15 30,8 C35,4 38,12 34,18 C39,14 43,6 45,12 C47,20 42,30 44,36 Z"/>
+                    <path d="M60,38 C75,28 78,15 70,8 C65,4 62,12 66,18 C61,14 57,6 55,12 C53,20 58,30 56,36 Z"/>
+                    <path d="M36,48 L18,44 M36,56 L16,56 M37,64 L18,68 M64,48 L82,44 M64,56 L84,56 M63,64 L82,68" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </g>
+            </svg>
+        </div>
+
+        <!-- CABECERA CORPORATIVA PUNTO VUELA -->
+        <header class="relative z-10 bg-[#111111] text-white px-4 py-3 sm:px-7 md:px-9 md:py-3.5 flex items-center justify-between border-b-4 border-[#F3D54E] shadow-md shrink-0 gap-2">
+            <div class="flex items-center gap-3 md:gap-4 min-w-0">
+                <!-- Logotipo oficial pv_islamayor.png con respaldo SVG corporativo -->
+                <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center text-[#111111] shrink-0 shadow-sm overflow-hidden border-2 border-[#F3D54E]">
+                    <img src="./pv_islamayor.png" alt="Logo Punto Vuela Isla Mayor" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="hidden w-full h-full bg-[#F3D54E] rounded-xl items-center justify-center">
+                        <svg class="w-6 h-6 md:w-7 md:h-7" viewBox="0 0 36 36" fill="none">
+                            <circle cx="18" cy="18" r="14" stroke="#111111" stroke-width="3.2"/>
+                            <path d="M11.5 14L18 23.5L24.5 14" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="font-display font-black text-base sm:text-xl md:text-2xl tracking-tight text-white uppercase truncate">
+                            Punto Vuela <span class="text-[#F3D54E]">Isla Mayor</span>
+                        </h1>
+                        <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/10 text-[#F3D54E]">
+                            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-[#F3D54E] animate-pulse"></span>
+                            <span id="syncStatusText">Sincronizando...</span>
+                        </span>
+                    </div>
+                    <p class="text-xs text-gray-300 font-medium hidden md:block truncate">
+                        Centro de Competencias Digitales · Tablón Informativo Municipal
+                    </p>
+                </div>
+            </div>
+
+            <!-- RELOJ EN TIEMPO REAL Y CONTROLES DE PANTALLA / SONIDO / ADMIN -->
+            <div class="flex items-center gap-2 sm:gap-4 shrink-0">
+                <div class="text-right hidden sm:block">
+                    <div id="clockTime" class="font-display font-extrabold text-xl md:text-2xl text-[#F3D54E] leading-none tracking-tight">
+                        --:--
+                    </div>
+                    <div id="clockDate" class="text-[11px] text-gray-300 font-medium capitalize mt-1">
+                        --
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-1.5 sm:gap-2 sm:border-l sm:border-white/15 sm:pl-4">
+                    <!-- Botón de Activar / Silenciar Sonido para YouTube -->
+                    <button type="button" id="soundToggleBtn" onclick="toggleDisplayAudio()" title="Activar sonido para vídeos de YouTube" class="p-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all active:scale-95 flex items-center gap-1.5 border border-white/15">
+                        <i id="soundToggleIcon" class="ph-bold ph-speaker-slash text-lg text-[#F3D54E]"></i>
+                        <span id="soundToggleLabel" class="hidden xl:inline text-xs font-bold">Activar Sonido</span>
+                    </button>
+
+                    <!-- Botón Pantalla Completa -->
+                    <button type="button" onclick="toggleFullscreen()" title="Pantalla completa" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all active:scale-95">
+                        <i id="fullscreenIcon" class="ph-bold ph-arrows-out text-lg"></i>
+                    </button>
+
+                    <!-- Botón Panel Administrador -->
+                    <button type="button" onclick="openAdminGate()" title="Panel de Administración" class="p-2.5 sm:px-3.5 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] font-bold transition-all active:scale-95 shadow-sm flex items-center gap-1.5">
+                        <i class="ph-bold ph-lock-key text-lg"></i>
+                        <span class="hidden md:inline text-xs font-extrabold uppercase tracking-wider">Admin</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ÁREA PRINCIPAL DIVIDIDA: VISOR DE DIAPOSITIVAS/YOUTUBE + PANEL DE AVISOS -->
+        <main class="relative z-10 flex-1 p-4 sm:p-5 md:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 overflow-hidden">
+
+            <!-- COLUMNA IZQUIERDA: CARRUSEL ALEATORIO / CARTEL FIJO / YOUTUBE -->
+            <section class="lg:col-span-7 xl:col-span-8 flex flex-col bg-[#111111] rounded-3xl overflow-hidden shadow-xl border-2 border-[#111111] relative min-h-[300px] sm:min-h-[380px]">
+                <!-- Barra de progreso de tiempo de diapositiva -->
+                <div class="w-full h-1.5 bg-white/15 z-20 shrink-0">
+                    <div id="slideProgressBar" class="h-full bg-[#F3D54E] w-0"></div>
+                </div>
+
+                <!-- Etiqueta flotante si hay un cartel fijado en pantalla -->
+                <div id="pinnedModeBanner" class="hidden absolute top-4 left-4 z-30 bg-[#F3D54E] text-[#111111] px-3.5 py-1.5 rounded-full font-display font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 border border-[#111111]">
+                    <i class="ph-fill ph-push-pin text-sm"></i>
+                    <span>Cartel Fijado en Pantalla</span>
+                </div>
+
+                <!-- Lienzo de imagen o reproductor YouTube activo -->
+                <div id="slideStage" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-[#111111]">
+                    <!-- Renderizado dinámico JS -->
+                </div>
+
+                <!-- Barra inferior con pie de foto/vídeo y contador -->
+                <div id="slideCaptionBar" class="relative z-20 bg-[#111111]/95 backdrop-blur-md text-white px-5 py-3.5 sm:px-6 border-t border-white/10 flex items-center justify-between gap-4 shrink-0">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-2 h-8 rounded-full bg-[#F3D54E] shrink-0"></span>
+                        <p id="slideCaptionText" class="font-display font-bold text-base sm:text-lg md:text-xl text-white truncate">
+                            Punto Vuela Isla Mayor
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span id="slideCounterBadge" class="px-3 py-1 rounded-full bg-white/10 text-[#F3D54E] font-display font-bold text-xs sm:text-sm">
+                            1 / 1
+                        </span>
+                        <button type="button" id="shuffleNextBtn" onclick="showNextRandomSlide()" title="Siguiente diapositiva aleatoria" class="p-2 rounded-xl bg-white/10 hover:bg-[#F3D54E] hover:text-[#111111] text-white transition-colors">
+                            <i class="ph-bold ph-shuffle text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- COLUMNA DERECHA: AVISOS DE HORARIOS Y COMUNICADOS -->
+            <section class="lg:col-span-5 xl:col-span-4 flex flex-col gap-3.5 overflow-hidden">
+                <div class="flex items-center justify-between px-1 shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <span class="w-3 h-3 rounded-full bg-[#F3D54E] ring-4 ring-[#F3D54E]/35"></span>
+                        <h2 class="font-display font-extrabold text-lg sm:text-xl uppercase tracking-wide text-[#111111]">
+                            Horarios y Avisos
+                        </h2>
+                    </div>
+                    <!-- Silueta minimalista de cigüeña en vuelo -->
+                    <svg class="w-11 h-6 text-[#111111]/35" viewBox="0 0 64 32" fill="currentColor" aria-hidden="true">
+                        <path d="M4,20 Q21,5 34,16 Q45,8 60,12 Q45,16 35,21 Q21,13 4,20 Z"/>
+                    </svg>
+                </div>
+
+                <!-- Alerta si Firestore devuelve error de permisos o red -->
+                <div id="firestoreErrorBanner" class="hidden p-4 rounded-2xl bg-red-50 border-2 border-red-300 text-red-900 text-xs space-y-1 shrink-0">
+                    <div class="font-bold flex items-center gap-1.5 text-red-700">
+                        <i class="ph-bold ph-warning-circle text-base"></i>
+                        <span>Aviso de conexión con la base de datos</span>
+                    </div>
+                    <p id="firestoreErrorDetail">No se pudieron cargar los datos en tiempo real.</p>
+                </div>
+
+                <!-- Lista desplazable de tarjetas de avisos -->
+                <div id="noticesListContainer" class="flex-1 flex flex-col gap-3.5 overflow-y-auto pr-1 pb-1">
+                    <!-- Renderizado dinámico JS -->
+                </div>
+            </section>
+
+        </main>
+
+        <!-- PIE DE PÁGINA DISCRETO CON ICONOGRAFÍA LOCAL -->
+        <footer class="relative z-10 bg-white border-t border-gray-200 px-5 sm:px-8 py-2 flex items-center justify-between text-xs text-gray-600 shrink-0">
+            <div class="flex items-center gap-2.5 font-medium truncate">
+                <span class="w-2 h-2 rounded-full bg-[#111111] shrink-0"></span>
+                <span class="truncate">Red de Puntos Vuela · Isla Mayor (Sevilla)</span>
+                <svg class="w-4 h-4 text-[#111111]/60 shrink-0 hidden sm:inline" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12 22V8M12 8C10 6 8 6 7 8C8 10 10 10 12 8ZM12 12C14 10 16 10 17 12C16 14 14 14 12 12ZM12 16C10 14 8 14 7 16C8 18 10 18 12 16Z"/>
+                </svg>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+                <span id="footerIntervalLabel" class="hidden sm:inline text-gray-500">Rotación aleatoria: 12s</span>
+                <span class="font-semibold text-[#111111]">islamayor.pv@gmail.com</span>
+            </div>
+        </footer>
+    </div>
+
+
+    <!-- ======================================================================= -->
+    <!-- MODAL DE INICIO DE SESIÓN CON GOOGLE (SOLO islamayor.pv@gmail.com)      -->
+    <!-- ======================================================================= -->
+    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-[#111111]/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-[#111111] relative">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-xl text-gray-500 hover:bg-gray-100 hover:text-[#111111]">
+                <i class="ph-bold ph-x text-xl"></i>
+            </button>
+
+            <div class="w-14 h-14 rounded-2xl bg-[#F3D54E] flex items-center justify-center text-[#111111] mb-5 shadow-sm">
+                <i class="ph-bold ph-shield-check text-3xl"></i>
+            </div>
+
+            <h2 class="font-display font-black text-2xl text-[#111111] mb-2">
+                Acceso Administración
+            </h2>
+            <p class="text-sm text-gray-600 mb-5 leading-relaxed">
+                Gestiona fotos, vídeos de YouTube y avisos desde tu móvil u ordenador. Solo está permitido el acceso con la cuenta oficial:
+                <span class="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-[#F7F7F5] border border-gray-200 font-mono text-xs font-bold text-[#111111]">
+                    islamayor.pv@gmail.com
+                </span>
+            </p>
+
+            <!-- Caja de error detallada -->
+            <div id="loginErrorBox" class="hidden mb-5 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm space-y-1.5">
+                <div class="font-bold flex items-center gap-1.5 text-red-700">
+                    <i class="ph-bold ph-warning-circle text-lg shrink-0"></i>
+                    <span id="loginErrorTitle">No se pudo iniciar sesión</span>
+                </div>
+                <p id="loginErrorMessage" class="leading-relaxed"></p>
+            </div>
+
+            <button type="button" id="googleLoginBtn" onclick="loginWithGoogle()" class="w-full py-3.5 px-5 rounded-2xl bg-[#111111] hover:bg-black text-white font-bold text-base flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.98] disabled:opacity-60">
+                <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+                    <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.7-.2-2.5H12v4.8h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.8z"/>
+                    <path fill="#FBBC05" d="M5.3 14.8c-.2-.8-.4-1.6-.4-2.5s.2-1.7.4-2.5L1.6 7C.6 9 0 11.2 0 13.5s.6 4.5 1.6 6.5l3.7-2.8z"/>
+                    <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 21.1 7.4 24 12 24z"/>
+                </svg>
+                <span>Entrar con Google</span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- ======================================================================= -->
+    <!-- PANEL DE ADMINISTRACIÓN RESPONSIVE (MÓVIL Y ESCRITORIO)                 -->
+    <!-- ======================================================================= -->
+    <div id="adminPanel" class="hidden fixed inset-0 z-50 bg-[#F7F7F5] flex flex-col overflow-hidden">
+
+        <!-- Cabecera del Panel Admin -->
+        <header class="bg-[#111111] text-white px-4 py-3.5 sm:px-6 flex items-center justify-between border-b-4 border-[#F3D54E] shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-[#F3D54E] text-[#111111] flex items-center justify-center shrink-0">
+                    <i class="ph-bold ph-sliders-horizontal text-xl"></i>
+                </div>
+                <div class="min-w-0">
+                    <h2 class="font-display font-bold text-base sm:text-lg leading-tight truncate">Panel Punto Vuela</h2>
+                    <p id="adminEmailLabel" class="text-xs text-[#F3D54E] truncate">islamayor.pv@gmail.com</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="closeAdminPanel()" class="px-3.5 py-2 rounded-xl bg-[#F3D54E] text-[#111111] font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm active:scale-95">
+                    <i class="ph-bold ph-monitor-play text-base"></i>
+                    <span>Ver Pantalla</span>
+                </button>
+                <button type="button" onclick="logoutAdmin()" title="Cerrar sesión" class="p-2 rounded-xl bg-white/10 hover:bg-red-600 text-white transition-colors">
+                    <i class="ph-bold ph-sign-out text-lg"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Pestañas táctiles -->
+        <nav class="bg-white border-b border-gray-200 px-2 sm:px-6 flex gap-1 shrink-0 overflow-x-auto">
+            <button type="button" onclick="switchAdminTab('photos')" id="tabBtn-photos" class="flex-1 py-3.5 px-2 text-xs sm:text-sm font-bold border-b-4 border-[#111111] text-[#111111] flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i class="ph-bold ph-images text-lg"></i>
+                <span>Carteles y Fotos (<span id="slidesCountBadge">0</span>)</span>
+            </button>
+            <button type="button" onclick="switchAdminTab('youtube')" id="tabBtn-youtube" class="flex-1 py-3.5 px-2 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-gray-500 hover:text-[#111111] flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i class="ph-fill ph-youtube-logo text-lg text-red-600"></i>
+                <span>Canales YT (<span id="channelsCountBadge">0</span>)</span>
+            </button>
+            <button type="button" onclick="switchAdminTab('notices')" id="tabBtn-notices" class="flex-1 py-3.5 px-2 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-gray-500 hover:text-[#111111] flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i class="ph-bold ph-megaphone text-lg"></i>
+                <span>Horarios y Avisos (<span id="noticesCountBadge">0</span>)</span>
+            </button>
+            <button type="button" onclick="switchAdminTab('settings')" id="tabBtn-settings" class="flex-1 py-3.5 px-2 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-gray-500 hover:text-[#111111] flex items-center justify-center gap-1.5 whitespace-nowrap">
+                <i class="ph-bold ph-gear text-lg"></i>
+                <span>Ajustes</span>
+            </button>
+        </nav>
+
+        <!-- Contenido desplazable del Panel Admin -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6">
+            <div class="max-w-2xl mx-auto space-y-6">
+
+                <!-- =========================================================== -->
+                <!-- PESTAÑA 1: GESTIÓN DE FOTOS Y MODO CARTEL FIJO              -->
+                <!-- =========================================================== -->
+                <div id="tabContent-photos" class="space-y-6">
+
+                    <!-- Aviso rápido si hay un cartel o canal fijado -->
+                    <div id="adminPinnedNotice" class="hidden p-4 rounded-2xl bg-[#F3D54E] border-2 border-[#111111] text-[#111111] flex items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                            <i class="ph-fill ph-push-pin text-xl shrink-0"></i>
+                            <span>Hay un cartel o canal fijado ahora mismo en pantalla.</span>
+                        </div>
+                        <button type="button" onclick="unpinAllSlides()" class="px-3 py-1.5 rounded-xl bg-[#111111] text-[#F3D54E] text-xs font-extrabold shrink-0">
+                            Detener cartel fijo y volver a fotos
+                        </button>
+                    </div>
+
+                    <!-- Formulario de subida de fotos desde galería móvil -->
+                    <form id="uploadPhotosForm" onsubmit="handleUploadPhotos(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-2xl bg-[#F3D54E] text-[#111111] flex items-center justify-center shrink-0">
+                                <i class="ph-bold ph-camera-plus text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-base sm:text-lg text-[#111111]">Subir Fotos o Carteles</h3>
+                                <p class="text-xs text-gray-500">Se optimizan automáticamente para pantalla completa</p>
+                            </div>
+                        </div>
+
+                        <label for="photoFileInput" class="block w-full border-2 border-dashed border-gray-300 hover:border-[#111111] rounded-2xl p-5 text-center cursor-pointer transition-colors bg-[#F7F7F5]/60">
+                            <input id="photoFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleFilesSelected(event)">
+                            <div id="photoPickerEmpty" class="space-y-1.5">
+                                <i class="ph-bold ph-image text-3xl text-gray-400"></i>
+                                <p class="text-sm font-bold text-[#111111]">Toca aquí para elegir fotos de la galería</p>
+                                <p class="text-xs text-gray-500">Puedes seleccionar varias imágenes a la vez</p>
+                            </div>
+                            <div id="photoPickerPreviewGrid" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
+                        </label>
+
+                        <div>
+                            <label for="photoCaptionInput" class="block text-sm font-bold text-[#111111] mb-1.5">
+                                Pie de foto o título (opcional)
+                            </label>
+                            <input id="photoCaptionInput" type="text" maxlength="90" placeholder="Ej: Taller de Certificado Digital · Jueves 11:00 h" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
+                        </div>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F7F5] border border-gray-200 cursor-pointer select-none">
+                            <input id="photoPinImmediatelyInput" type="checkbox" class="w-5 h-5 accent-[#111111] rounded">
+                            <div>
+                                <span class="block text-sm font-bold text-[#111111]">Fijar este cartel en pantalla (ocultar el resto)</span>
+                                <span class="block text-xs text-gray-500">Ideal para un aviso puntual de un día sin borrar tus fotos habituales</span>
+                            </div>
+                        </label>
+
+                        <button type="submit" id="submitPhotosBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
+                            <i class="ph-bold ph-cloud-arrow-up text-xl"></i>
+                            <span>Publicar Foto(s)</span>
+                        </button>
+                    </form>
+
+                    <!-- Listado de carteles y vídeos activos -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between px-1">
+                            <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600">
+                                Carteles y Vídeos en Biblioteca
+                            </h4>
+                            <span class="text-[11px] text-gray-500 flex items-center gap-1">
+                                <i class="ph-fill ph-push-pin"></i> = Fijar único en pantalla
+                            </span>
+                        </div>
+                        <div id="adminSlidesList" class="space-y-2.5"></div>
+                    </div>
+                </div>
+
+
+                <!-- =========================================================== -->
+                <!-- PESTAÑA 2: CANALES DE YOUTUBE GUARDADOS Y EMISIÓN RÁPIDA    -->
+                <!-- =========================================================== -->
+                <div id="tabContent-youtube" class="hidden space-y-6">
+
+                    <!-- Aviso rápido si hay un canal/cartel fijado -->
+                    <div id="youtubePinnedNotice" class="hidden p-4 rounded-2xl bg-[#F3D54E] border-2 border-[#111111] text-[#111111] flex items-center justify-between gap-3 shadow-sm">
+                        <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
+                            <i class="ph-fill ph-broadcast text-xl shrink-0"></i>
+                            <span>Hay una emisión fijada ahora mismo en pantalla.</span>
+                        </div>
+                        <button type="button" onclick="unpinAllSlides()" class="px-3 py-1.5 rounded-xl bg-[#111111] text-[#F3D54E] text-xs font-extrabold shrink-0">
+                            Detener y volver a fotos
+                        </button>
+                    </div>
+
+                    <!-- Canales / Listas favoritas guardadas para emitir con 1 toque -->
+                    <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                                <i class="ph-fill ph-youtube-logo text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-extrabold text-base sm:text-lg text-[#111111]">Mis Canales de YouTube</h3>
+                                <p class="text-xs text-gray-500">Pulsa "Emitir Ahora" para lanzarlo y fijarlo al instante</p>
+                            </div>
+                        </div>
+
+                        <!-- Listado de canales guardados en Firestore -->
+                        <div id="savedChannelsList" class="space-y-2.5"></div>
+
+                        <!-- Formulario para guardar un nuevo canal habitual -->
+                        <form id="saveChannelForm" onsubmit="handleSaveFavoriteChannel(event)" class="pt-4 border-t border-gray-100 space-y-3">
+                            <p class="text-xs font-extrabold uppercase tracking-wider text-gray-500">Guardar nuevo canal o lista habitual</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <input id="favChannelNameInput" type="text" required maxlength="55" placeholder="Nombre (Ej: Punto Vuela Isla Mayor)" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-semibold">
+                                <input id="favChannelUrlInput" type="url" required placeholder="URL canal (UC...), lista o vídeo" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
+                            </div>
+                            <button type="submit" id="saveFavChannelBtn" class="w-full py-3 rounded-2xl bg-[#F7F7F5] hover:bg-[#F3D54E] text-[#111111] border-2 border-[#111111] font-display font-bold text-sm flex items-center justify-center gap-2 transition-all active:scale-[0.99]">
+                                <i class="ph-bold ph-bookmark-simple text-lg"></i>
+                                <span>Guardar Canal en Favoritos</span>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Emisión puntual rápida (sin guardar en favoritos) -->
+                    <form id="youtubeAddForm" onsubmit="handleAddYoutube(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                        <div>
+                            <h3 class="font-display font-extrabold text-base sm:text-lg text-[#111111]">Emitir Vídeo o Lista Puntual</h3>
+                            <p class="text-xs text-gray-500">Para un vídeo suelto (ej. villancicos navideños) sin guardarlo como canal fijo</p>
+                        </div>
+
+                        <div>
+                            <label for="youtubeUrlInput" class="block text-sm font-bold text-[#111111] mb-1.5">
+                                Enlace de YouTube (Vídeo, Short, Directo o Lista) *
+                            </label>
+                            <input id="youtubeUrlInput" type="url" required placeholder="https://www.youtube.com/watch?v=... o playlist?list=..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
+                        </div>
+
+                        <div>
+                            <label for="youtubeCaptionInput" class="block text-sm font-bold text-[#111111] mb-1.5">
+                                Título en la barra inferior
+                            </label>
+                            <input id="youtubeCaptionInput" type="text" maxlength="90" placeholder="Ej: Especial Navidad · Punto Vuela Isla Mayor" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
+                        </div>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F7F5] border border-gray-200 cursor-pointer select-none">
+                            <input id="youtubePinImmediatelyInput" type="checkbox" checked class="w-5 h-5 accent-[#111111] rounded">
+                            <div>
+                                <span class="block text-sm font-bold text-[#111111]">Fijar vídeo en pantalla ahora</span>
+                                <span class="block text-xs text-gray-500">Recomendado para que suene de forma continua sin cortarse</span>
+                            </div>
+                        </label>
+
+                        <button type="submit" id="submitYoutubeBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
+                            <i class="ph-bold ph-play-circle text-xl"></i>
+                            <span>Publicar Vídeo Puntual</span>
+                        </button>
+                    </form>
+
+                    <div class="bg-amber-50 border border-amber-300 rounded-2xl p-4 text-xs text-amber-950 space-y-1.5">
+                        <p class="font-bold flex items-center gap-1.5">
+                            <i class="ph-bold ph-speaker-high text-base"></i>
+                            <span>Sobre el audio y enlaces de canal:</span>
+                        </p>
+                        <p>
+                            Si guardas un canal con URL tipo <code>youtube.com/channel/UC...</code> o una lista de reproducción, emitirá sus vídeos automáticamente. En el ordenador de la oficina pulsa una vez <strong>"Activar Sonido"</strong> arriba a la derecha al encenderlo.
+                        </p>
+                    </div>
+                </div>
+
+
+                <!-- =========================================================== -->
+                <!-- PESTAÑA 3: GESTIÓN DE AVISOS Y HORARIOS                     -->
+                <!-- =========================================================== -->
+                <div id="tabContent-notices" class="hidden space-y-6">
+                    <form id="noticeEditorForm" onsubmit="handleSaveNotice(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 id="noticeFormHeading" class="font-display font-extrabold text-base sm:text-lg text-[#111111]">Nuevo Aviso / Horario</h3>
+                            <button type="button" id="cancelEditNoticeBtn" onclick="resetNoticeForm()" class="hidden text-xs font-bold text-red-600 hover:underline">
+                                Cancelar edición
+                            </button>
+                        </div>
+
+                        <input type="hidden" id="editingNoticeId" value="">
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="noticeTitleInput" class="block text-sm font-bold text-[#111111] mb-1.5">Título *</label>
+                                <input id="noticeTitleInput" type="text" required maxlength="65" placeholder="Ej: Horario de Atención" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-bold">
+                            </div>
+                            <div>
+                                <label for="noticeScheduleInput" class="block text-sm font-bold text-[#111111] mb-1.5">Franja / Etiqueta Horaria</label>
+                                <input id="noticeScheduleInput" type="text" maxlength="45" placeholder="Ej: Lunes a Viernes · 09:00 - 14:00" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="noticeBodyInput" class="block text-sm font-bold text-[#111111] mb-1.5">Mensaje detallado *</label>
+                            <textarea id="noticeBodyInput" rows="3" required maxlength="280" placeholder="Escribe aquí el comunicado o detalles del horario..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm leading-relaxed"></textarea>
+                        </div>
+
+                        <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F7F5] border border-gray-200 cursor-pointer select-none">
+                            <input id="noticeHighlightInput" type="checkbox" checked class="w-5 h-5 accent-[#111111] rounded">
+                            <div>
+                                <span class="block text-sm font-bold text-[#111111]">Destacar en Amarillo Corporativo (#F3D54E)</span>
+                                <span class="block text-xs text-gray-500">Si se desmarca, se mostrará en negro elegante</span>
+                            </div>
+                        </label>
+
+                        <button type="submit" id="submitNoticeBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
+                            <i class="ph-bold ph-paper-plane-tilt text-xl"></i>
+                            <span id="submitNoticeBtnText">Publicar Aviso</span>
+                        </button>
+                    </form>
+
+                    <!-- Listado de avisos publicados -->
+                    <div class="space-y-3">
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">
+                            Avisos Publicados
+                        </h4>
+                        <div id="adminNoticesList" class="space-y-3"></div>
+                    </div>
+                </div>
+
+
+                <!-- =========================================================== -->
+                <!-- PESTAÑA 4: AJUSTES DE ROTACIÓN ALEATORIA                    -->
+                <!-- =========================================================== -->
+                <div id="tabContent-settings" class="hidden space-y-5">
+                    <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-5">
+                        <div>
+                            <h3 class="font-display font-extrabold text-lg text-[#111111] mb-1">Tiempo de Rotación de Fotos</h3>
+                            <p class="text-xs text-gray-500 mb-4">
+                                Define cada cuántos segundos cambia automáticamente la imagen de forma aleatoria cuando no hay ningún cartel fijado.
+                            </p>
+
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                <button type="button" onclick="setRotationSeconds(6)" data-sec="6" class="rotation-opt-btn py-3 px-4 rounded-2xl border-2 border-gray-200 font-display font-bold text-sm transition-all">
+                                    6 seg
+                                </button>
+                                <button type="button" onclick="setRotationSeconds(12)" data-sec="12" class="rotation-opt-btn py-3 px-4 rounded-2xl border-2 border-[#111111] bg-[#F3D54E] font-display font-bold text-sm transition-all">
+                                    12 seg
+                                </button>
+                                <button type="button" onclick="setRotationSeconds(20)" data-sec="20" class="rotation-opt-btn py-3 px-4 rounded-2xl border-2 border-gray-200 font-display font-bold text-sm transition-all">
+                                    20 seg
+                                </button>
+                                <button type="button" onclick="setRotationSeconds(30)" data-sec="30" class="rotation-opt-btn py-3 px-4 rounded-2xl border-2 border-gray-200 font-display font-bold text-sm transition-all">
+                                    30 seg
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100 text-xs text-gray-600 space-y-1.5">
+                            <p><strong>Administrador autorizado:</strong> islamayor.pv@gmail.com</p>
+                            <p><strong>Icono de App vinculado:</strong> <code>pv_islamayor.png</code></p>
+                            <p><strong>Colecciones Firestore:</strong> <code>cartelera_slides</code>, <code>cartelera_canales</code> y <code>cartelera_avisos</code></p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
+    <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#111111] text-white shadow-2xl border border-[#F3D54E] text-sm font-semibold max-w-[92vw]">
+        <i id="toastIcon" class="ph-bold ph-check-circle text-xl text-[#F3D54E] shrink-0"></i>
+        <span id="toastText" class="truncate">Operación realizada</span>
+    </div>
+
+
+    <!-- ======================================================================= -->
+    <!-- LÓGICA PRINCIPAL Y CONEXIÓN FIREBASE v11.0.2                            -->
+    <!-- ======================================================================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+        // Configuración real de Firebase para Punto Vuela Isla Mayor
+        const firebaseConfig = {
+            apiKey: "AIzaSyACvX5hJGeLjBxw62NkdSppde1tcClsefA",
+            authDomain: "carteleria-pv-islamayor.firebaseapp.com",
+            projectId: "carteleria-pv-islamayor",
+            storageBucket: "carteleria-pv-islamayor.firebasestorage.app",
+            messagingSenderId: "814513187582",
+            appId: "1:814513187582:web:62ae37fe6057cc227bd3af"
+        };
+
+        const AUTHORIZED_EMAIL = "islamayor.pv@gmail.com";
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Estado global de la aplicación
+        let currentUser = null;
+        let allSlides = [];
+        let allNotices = [];
+        let allChannels = [];
+        let visibleSlides = [];
+        let currentSlideIdx = -1;
+        let activeRenderedSignature = "";
+        let audioEnabled = false;
+        let rotationSeconds = Number(localStorage.getItem("pv_islamayor_rotation_sec")) || 12;
+        let rotationTimer = null;
+        let pendingCompressedImages = [];
+
+        // Diapositiva vectorial de bienvenida (si aún no hay fotos ni vídeos en Firestore)
+        const WELCOME_SLIDE = {
+            id: "welcome-default",
+            type: "image",
+            imageData: buildWelcomeSvgDataUrl(),
+            caption: "Bienvenido al Punto Vuela Isla Mayor · Competencias Digitales y Trámites Online",
+            active: true,
+            pinned: false
+        };
+
+        // Avisos iniciales de cortesía si la colección cartelera_avisos está vacía
+        const WELCOME_NOTICES = [
+            {
+                id: "default-notice-1",
+                title: "Horario de Atención al Público",
+                schedule: "Lunes a Viernes · 09:00 a 14:00 h",
+                body: "Martes y Jueves tardes de 16:30 a 19:00 h. Acceso libre y asesoramiento personalizado.",
+                highlight: true
+            },
+            {
+                id: "default-notice-2",
+                title: "Certificado Digital y Trámites",
+                schedule: "Servicio Gratuito",
+                body: "Te ayudamos a obtener tu Certificado Digital, pedir citas médicas y realizar gestiones electrónicas.",
+                highlight: false
+            }
+        ];
+
+        function buildWelcomeSvgDataUrl() {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+                <rect width="1280" height="720" fill="#111111"/>
+                <circle cx="1100" cy="140" r="240" fill="#F3D54E" opacity="0.14"/>
+                <circle cx="180" cy="600" r="260" fill="#F3D54E" opacity="0.08"/>
+                <g stroke="#F3D54E" stroke-width="4" fill="none" opacity="0.5">
+                    <path d="M1050,680 Q1065,490 990,340"/>
+                    <path d="M1105,680 Q1125,510 1080,375"/>
+                </g>
+                <rect x="92" y="130" width="116" height="14" rx="7" fill="#F3D54E"/>
+                <text x="92" y="242" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="70">PUNTO VUELA</text>
+                <text x="92" y="324" fill="#F3D54E" font-family="sans-serif" font-weight="900" font-size="70">ISLA MAYOR</text>
+                <text x="92" y="400" fill="#D1D5DB" font-family="sans-serif" font-weight="500" font-size="30">Formación digital · Trámites online · Acompañamiento tecnológico</text>
+                <rect x="92" y="468" width="460" height="66" rx="16" fill="#F3D54E"/>
+                <text x="124" y="510" fill="#111111" font-family="sans-serif" font-weight="800" font-size="26">¡Entra y consúltanos sin compromiso!</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+        }
+
+        // =====================================================================
+        // INICIALIZACIÓN, MANIFEST MÓVIL Y RELOJ EN TIEMPO REAL
+        // =====================================================================
+        document.addEventListener("DOMContentLoaded", () => {
+            initMobileWebManifest();
+            initClock();
+            updateRotationButtonsUI();
+            initAuthAndFirestore();
+        });
+
+        function initMobileWebManifest() {
+            try {
+                const baseUrl = new URL("./", window.location.href).href;
+                const iconUrl = new URL("./pv_islamayor.png", window.location.href).href;
+                const manifestObj = {
+                    name: "Punto Vuela Isla Mayor · Cartelera",
+                    short_name: "PV Isla Mayor",
+                    start_url: baseUrl,
+                    display: "standalone",
+                    background_color: "#111111",
+                    theme_color: "#111111",
+                    icons: [
+                        { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
+                        { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                const manifestUrl = URL.createObjectURL(blob);
+                const linkEl = document.getElementById("dynamicManifestLink");
+                if (linkEl) linkEl.href = manifestUrl;
+            } catch (e) {
+                console.warn("No se pudo generar el manifest dinámico:", e);
+            }
+        }
+
+        function initClock() {
+            const tick = () => {
+                const now = new Date();
+                document.getElementById("clockTime").textContent = now.toLocaleTimeString("es-ES", {
+                    hour: "2-digit",
+                    minute: "2-digit"
+                });
+                document.getElementById("clockDate").textContent = now.toLocaleDateString("es-ES", {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                });
+            };
+            tick();
+            setInterval(tick, 1000);
+        }
+
+        function updateSyncBadge(ok, text) {
+            const dot = document.getElementById("syncStatusDot");
+            const label = document.getElementById("syncStatusText");
+            label.textContent = text;
+            dot.className = ok
+                ? "w-2 h-2 rounded-full bg-[#F3D54E] animate-pulse"
+                : "w-2 h-2 rounded-full bg-red-500";
+        }
+
+        function showFirestoreBannerError(err, sourceName) {
+            console.error(`Error Firestore (${sourceName}):`, err);
+            updateSyncBadge(false, "Error de permisos/red");
+            const banner = document.getElementById("firestoreErrorBanner");
+            const detail = document.getElementById("firestoreErrorDetail");
+            banner.classList.remove("hidden");
+
+            if (err && err.code === "permission-denied") {
+                detail.innerHTML = `Permiso denegado en <strong>${sourceName}</strong>. Revisa las reglas de Firestore para permitir lectura pública (<code>allow read: if true;</code>) y escritura para <code>${AUTHORIZED_EMAIL}</code>.`;
+            } else {
+                detail.textContent = `Error al sincronizar ${sourceName}: ${err.message || "Error de red"}`;
+            }
+        }
+
+        // =====================================================================
+        // CONTROL DE AUDIO PARA VÍDEOS DE YOUTUBE EN PANTALLA
+        // =====================================================================
+        window.toggleDisplayAudio = function () {
+            audioEnabled = !audioEnabled;
+            const icon = document.getElementById("soundToggleIcon");
+            const label = document.getElementById("soundToggleLabel");
+            const btn = document.getElementById("soundToggleBtn");
+
+            if (audioEnabled) {
+                icon.className = "ph-fill ph-speaker-high text-lg text-[#111111]";
+                label.textContent = "Sonido Activado";
+                btn.className = "p-2.5 sm:px-3 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] transition-all active:scale-95 flex items-center gap-1.5 shadow-sm";
+                showToast("Audio activado para vídeos de YouTube");
+            } else {
+                icon.className = "ph-bold ph-speaker-slash text-lg text-[#F3D54E]";
+                label.textContent = "Activar Sonido";
+                btn.className = "p-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all active:scale-95 flex items-center gap-1.5 border border-white/15";
+                showToast("Audio silenciado");
+            }
+
+            if (visibleSlides[currentSlideIdx] && visibleSlides[currentSlideIdx].type === "youtube") {
+                activeRenderedSignature = "";
+                renderSlideAtIndex(currentSlideIdx);
+            }
+        };
+
+        // =====================================================================
+        // CONEXIÓN CON FIREBASE AUTH Y FIRESTORE (onSnapshot EN TIEMPO REAL)
+        // =====================================================================
+        function initAuthAndFirestore() {
+            getRedirectResult(auth)
+                .then(async (result) => {
+                    if (result && result.user) {
+                        const email = (result.user.email || "").toLowerCase();
+                        if (email === AUTHORIZED_EMAIL) {
+                            currentUser = result.user;
+                            document.getElementById("adminEmailLabel").textContent = email;
+                            document.getElementById("loginModal").classList.add("hidden");
+                            document.getElementById("adminPanel").classList.remove("hidden");
+                            showToast("Sesión de administrador iniciada");
+                        } else {
+                            await signOut(auth);
+                            currentUser = null;
+                            showLoginModalError(
+                                "Cuenta no autorizada",
+                                `Has iniciado sesión con <strong>${escapeHtml(email)}</strong>, pero el acceso está restringido exclusivamente a <strong>${AUTHORIZED_EMAIL}</strong>.`
+                            );
+                        }
+                    }
+                })
+                .catch((error) => {
+                    handleAuthError(error);
+                });
+
+            onAuthStateChanged(auth, async (user) => {
+                if (user && user.email && user.email.toLowerCase() === AUTHORIZED_EMAIL) {
+                    currentUser = user;
+                    document.getElementById("adminEmailLabel").textContent = user.email;
+                } else {
+                    currentUser = null;
+                    if (user) {
+                        await signOut(auth);
+                    }
+                }
+            });
+
+            // Escuchar colección cartelera_slides
+            onSnapshot(collection(db, "cartelera_slides"), (snapshot) => {
+                updateSyncBadge(true, "En directo");
+                document.getElementById("firestoreErrorBanner").classList.add("hidden");
+
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                allSlides = items;
+                refreshSlidesAndAdmin();
+            }, (error) => {
+                showFirestoreBannerError(error, "cartelera_slides");
+                refreshSlidesAndAdmin();
+            });
+
+            // Escuchar colección cartelera_avisos
+            onSnapshot(collection(db, "cartelera_avisos"), (snapshot) => {
+                updateSyncBadge(true, "En directo");
+                document.getElementById("firestoreErrorBanner").classList.add("hidden");
+
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                allNotices = items;
+                refreshNoticesAndAdmin();
+            }, (error) => {
+                showFirestoreBannerError(error, "cartelera_avisos");
+                refreshNoticesAndAdmin();
+            });
+
+            // Escuchar colección cartelera_canales (favoritos de YouTube)
+            onSnapshot(collection(db, "cartelera_canales"), (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                allChannels = items;
+                renderSavedChannelsList();
+            }, (error) => {
+                console.error("Error cargando cartelera_canales:", error);
+            });
+
+            // Escuchar configuración compartida de rotación
+            onSnapshot(doc(db, "cartelera_config", "general"), (docSnap) => {
+                if (docSnap.exists() && docSnap.data().rotationSeconds) {
+                    const remoteSec = Number(docSnap.data().rotationSeconds);
+                    if (remoteSec >= 3) {
+                        rotationSeconds = remoteSec;
+                        localStorage.setItem("pv_islamayor_rotation_sec", String(remoteSec));
+                        updateRotationButtonsUI();
+                        restartSlideTimer();
+                    }
+                }
+            }, () => {});
+        }
+
+        // =====================================================================
+        // RENDERIZADO DE PANTALLA PÚBLICA (CARTEL FIJO / CARRUSEL / YOUTUBE)
+        // =====================================================================
+        function refreshSlidesAndAdmin() {
+            document.getElementById("slidesCountBadge").textContent = allSlides.length;
+
+            // Comprobar si existe alguna diapositiva fijada (pinned === true)
+            const pinnedSlides = allSlides.filter(s => s.pinned === true && (s.imageData || s.embedUrl || s.youtubeEmbedUrl));
+            const isPinnedMode = pinnedSlides.length > 0;
+
+            const pinnedBanner = document.getElementById("pinnedModeBanner");
+            const adminPinnedNotice = document.getElementById("adminPinnedNotice");
+            const youtubePinnedNotice = document.getElementById("youtubePinnedNotice");
+            const shuffleBtn = document.getElementById("shuffleNextBtn");
+
+            if (isPinnedMode) {
+                visibleSlides = [pinnedSlides[0]];
+                pinnedBanner.classList.remove("hidden");
+                adminPinnedNotice.classList.remove("hidden");
+                youtubePinnedNotice.classList.remove("hidden");
+                shuffleBtn.classList.add("hidden");
+            } else {
+                const activeOnes = allSlides.filter(s => s.active !== false && (s.imageData || s.embedUrl || s.youtubeEmbedUrl));
+                visibleSlides = activeOnes.length > 0 ? activeOnes : [WELCOME_SLIDE];
+                pinnedBanner.classList.add("hidden");
+                adminPinnedNotice.classList.add("hidden");
+                youtubePinnedNotice.classList.add("hidden");
+                shuffleBtn.classList.toggle("hidden", visibleSlides.length <= 1);
+            }
+
+            if (isPinnedMode) {
+                currentSlideIdx = 0;
+                renderSlideAtIndex(0);
+            } else if (currentSlideIdx < 0 || currentSlideIdx >= visibleSlides.length) {
+                window.showNextRandomSlide();
+            } else {
+                document.getElementById("slideCounterBadge").textContent = `${currentSlideIdx + 1} / ${visibleSlides.length}`;
+                renderSlideAtIndex(currentSlideIdx);
+            }
+
+            renderAdminSlidesList();
+        }
+
+        function refreshNoticesAndAdmin() {
+            document.getElementById("noticesCountBadge").textContent = allNotices.length;
+
+            const noticesToDisplay = allNotices.length > 0 ? allNotices : WELCOME_NOTICES;
+            const container = document.getElementById("noticesListContainer");
+
+            container.innerHTML = noticesToDisplay.map((notice) => {
+                const isHighlighted = notice.highlight !== false;
+                const cardClasses = isHighlighted
+                    ? "bg-[#F3D54E] text-[#111111] border-2 border-[#111111]"
+                    : "bg-[#111111] text-white border-2 border-[#111111]";
+                const badgeClasses = isHighlighted
+                    ? "bg-[#111111] text-[#F3D54E]"
+                    : "bg-[#F3D54E] text-[#111111]";
+                const bodyClasses = isHighlighted
+                    ? "text-[#111111]/90"
+                    : "text-gray-200";
+
+                const formattedBody = escapeHtml(notice.body || "").replace(/\n/g, "<br>");
+
+                return `
+                    <article class="${cardClasses} rounded-3xl p-5 sm:p-6 shadow-md flex flex-col justify-between transition-all">
+                        <div>
+                            ${notice.schedule ? `
+                                <div class="mb-2.5">
+                                    <span class="${badgeClasses} inline-block px-3 py-1 rounded-full font-display font-extrabold text-xs tracking-wide uppercase">
+                                        ${escapeHtml(notice.schedule)}
+                                    </span>
+                                </div>
+                            ` : ""}
+                            <h3 class="font-display font-black text-xl sm:text-2xl leading-snug mb-2">
+                                ${escapeHtml(notice.title || "")}
+                            </h3>
+                            <p class="${bodyClasses} text-base sm:text-lg font-medium leading-relaxed">
+                                ${formattedBody}
+                            </p>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+
+            renderAdminNoticesList();
+        }
+
+        window.showNextRandomSlide = function () {
+            if (visibleSlides.length === 0) return;
+
+            let nextIndex = 0;
+            if (visibleSlides.length > 1) {
+                do {
+                    nextIndex = Math.floor(Math.random() * visibleSlides.length);
+                } while (nextIndex === currentSlideIdx);
+            }
+
+            currentSlideIdx = nextIndex;
+            renderSlideAtIndex(currentSlideIdx);
+        };
+
+        function renderSlideAtIndex(idx) {
+            const current = visibleSlides[idx];
+            if (!current) return;
+
+            const rawEmbed = current.embedUrl || current.youtubeEmbedUrl || "";
+            const isYoutube = current.type === "youtube" && rawEmbed;
+            const signature = `${current.id}_${isYoutube ? audioEnabled : "img"}`;
+
+            document.getElementById("slideCaptionText").textContent = current.caption || "Punto Vuela Isla Mayor";
+            document.getElementById("slideCounterBadge").textContent = current.pinned
+                ? "FIJO"
+                : `${idx + 1} / ${visibleSlides.length}`;
+
+            if (signature === activeRenderedSignature) {
+                return;
+            }
+            activeRenderedSignature = signature;
+
+            const stage = document.getElementById("slideStage");
+
+            if (isYoutube) {
+                const muteParam = audioEnabled ? "0" : "1";
+                const separator = rawEmbed.includes("?") ? "&" : "?";
+                const fullSrc = `${rawEmbed}${separator}autoplay=1&mute=${muteParam}&rel=0&playsinline=1`;
+
+                stage.innerHTML = `
+                    <iframe
+                        src="${fullSrc}"
+                        title="${escapeHtml(current.caption || "Vídeo Punto Vuela Isla Mayor")}"
+                        class="w-full h-full border-0"
+                        allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                `;
+            } else {
+                stage.innerHTML = `
+                    <img src="${current.imageData}"
+                         alt="${escapeHtml(current.caption || "Cartel Punto Vuela Isla Mayor")}"
+                         class="slide-animate w-full h-full object-contain max-h-full select-none">
+                `;
+            }
+
+            restartSlideTimer();
+        }
+
+        function restartSlideTimer() {
+            clearInterval(rotationTimer);
+            const bar = document.getElementById("slideProgressBar");
+            bar.classList.remove("progress-running");
+            void bar.offsetWidth;
+
+            const current = visibleSlides[currentSlideIdx];
+            const isPinnedOrSingle = visibleSlides.length <= 1 || (current && current.pinned);
+
+            if (!isPinnedOrSingle) {
+                bar.style.animationDuration = `${rotationSeconds}s`;
+                bar.classList.add("progress-running");
+                rotationTimer = setInterval(() => {
+                    window.showNextRandomSlide();
+                }, rotationSeconds * 1000);
+            } else {
+                bar.style.width = "100%";
+            }
+        }
+
+        // =====================================================================
+        // PARSER DE ENLACES DE YOUTUBE (VÍDEOS, SHORTS, LISTAS Y CANALES)
+        // =====================================================================
+        function parseYouTubeUrl(rawUrl) {
+            try {
+                const url = new URL(rawUrl.trim());
+                const host = url.hostname.replace(/^www\./, "").replace(/^m\./, "");
+                const listId = url.searchParams.get("list");
+                let videoId = "";
+
+                if (host === "youtu.be") {
+                    videoId = url.pathname.slice(1).split("/")[0];
+                } else if (host.includes("youtube.com")) {
+                    if (url.pathname === "/watch") {
+                        videoId = url.searchParams.get("v") || "";
+                    } else if (url.pathname.startsWith("/shorts/")) {
+                        videoId = url.pathname.split("/shorts/")[1].split("/")[0];
+                    } else if (url.pathname.startsWith("/live/")) {
+                        videoId = url.pathname.split("/live/")[1].split("/")[0];
+                    } else if (url.pathname.startsWith("/embed/")) {
+                        videoId = url.pathname.split("/embed/")[1].split("/")[0];
+                    } else if (url.pathname.startsWith("/channel/")) {
+                        const channelId = url.pathname.split("/channel/")[1].split("/")[0];
+                        if (channelId && channelId.startsWith("UC") && channelId.length > 4) {
+                            const uploadsListId = "UU" + channelId.slice(2);
+                            return {
+                                embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(uploadsListId)}&loop=1`,
+                                thumbnailUrl: "",
+                                isPlaylist: true
+                            };
+                        }
+                    }
+                }
+
+                if (listId) {
+                    const embedUrl = videoId
+                        ? `https://www.youtube.com/embed/${videoId}?list=${encodeURIComponent(listId)}&loop=1`
+                        : `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&loop=1`;
+                    const thumb = videoId
+                        ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`
+                        : "";
+                    return { embedUrl, thumbnailUrl: thumb, isPlaylist: true };
+                }
+
+                if (videoId && /^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
+                    return {
+                        embedUrl: `https://www.youtube.com/embed/${videoId}?loop=1&playlist=${videoId}`,
+                        thumbnailUrl: `https://img.youtube.com/vi/${videoId}/hqdefault.jpg`,
+                        isPlaylist: false
+                    };
+                }
+
+                return null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        // =====================================================================
+        // GESTIÓN DE CANALES FAVORITOS DE YOUTUBE (EMISIÓN EN 1 TOQUE)
+        // =====================================================================
+        window.handleSaveFavoriteChannel = async function (event) {
+            event.preventDefault();
+            const nameInput = document.getElementById("favChannelNameInput");
+            const urlInput = document.getElementById("favChannelUrlInput");
+            const btn = document.getElementById("saveFavChannelBtn");
+
+            const name = nameInput.value.trim();
+            const rawUrl = urlInput.value.trim();
+            if (!name || !rawUrl) return;
+
+            const parsed = parseYouTubeUrl(rawUrl);
+            if (!parsed) {
+                showToast("Usa un enlace válido de canal (/channel/UC...), lista (list=...) o vídeo de YouTube", true);
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                await addDoc(collection(db, "cartelera_canales"), {
+                    name,
+                    url: rawUrl,
+                    embedUrl: parsed.embedUrl,
+                    thumbnailUrl: parsed.thumbnailUrl || "",
+                    createdAtMillis: Date.now(),
+                    createdAt: serverTimestamp()
+                });
+                nameInput.value = "";
+                urlInput.value = "";
+                showToast(`Canal "${name}" guardado en favoritos`);
+            } catch (error) {
+                console.error("Error guardando canal favorito:", error);
+                showToast("Error al guardar el canal favorito", true);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.emitFavoriteChannelNow = async function (channelId) {
+            const channel = allChannels.find(c => c.id === channelId);
+            if (!channel) return;
+
+            try {
+                await clearExistingPins();
+
+                const existingSlide = allSlides.find(s => s.favoriteChannelId === channel.id);
+                if (existingSlide) {
+                    await updateDoc(doc(db, "cartelera_slides", existingSlide.id), {
+                        youtubeUrl: channel.url,
+                        embedUrl: channel.embedUrl,
+                        youtubeEmbedUrl: channel.embedUrl,
+                        thumbnailUrl: channel.thumbnailUrl || "",
+                        caption: channel.name,
+                        active: true,
+                        pinned: true,
+                        createdAtMillis: Date.now()
+                    });
+                } else {
+                    await addDoc(collection(db, "cartelera_slides"), {
+                        type: "youtube",
+                        favoriteChannelId: channel.id,
+                        youtubeUrl: channel.url,
+                        embedUrl: channel.embedUrl,
+                        youtubeEmbedUrl: channel.embedUrl,
+                        thumbnailUrl: channel.thumbnailUrl || "",
+                        caption: channel.name,
+                        active: true,
+                        pinned: true,
+                        createdAtMillis: Date.now(),
+                        createdAt: serverTimestamp()
+                    });
+                }
+
+                showToast(`¡Emitiendo "${channel.name}" en pantalla!`);
+            } catch (error) {
+                console.error("Error al emitir canal favorito:", error);
+                showToast("No se pudo lanzar el canal en pantalla", true);
+            }
+        };
+
+        window.deleteFavoriteChannel = async function (channelId) {
+            try {
+                await deleteDoc(doc(db, "cartelera_canales", channelId));
+                showToast("Canal eliminado de favoritos");
+            } catch (error) {
+                console.error("Error eliminando canal favorito:", error);
+                showToast("Error al eliminar canal", true);
+            }
+        };
+
+        function renderSavedChannelsList() {
+            const countBadge = document.getElementById("channelsCountBadge");
+            if (countBadge) countBadge.textContent = allChannels.length;
+
+            const container = document.getElementById("savedChannelsList");
+            if (!container) return;
+
+            if (allChannels.length === 0) {
+                container.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-[#F7F7F5] border border-dashed border-gray-300 text-center text-xs text-gray-500">
+                        Aún no tienes canales guardados. Añade abajo el canal del <strong>Punto Vuela Isla Mayor</strong> o el de la <strong>Red Puntos Vuela</strong> para emitirlos con un solo toque.
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = allChannels.map((ch) => {
+                const isCurrentlyPinned = allSlides.some(s => s.pinned === true && (s.favoriteChannelId === ch.id || s.embedUrl === ch.embedUrl || s.youtubeEmbedUrl === ch.embedUrl));
+                return `
+                    <div class="p-3.5 rounded-2xl border-2 ${isCurrentlyPinned ? "border-[#111111] bg-[#F3D54E]/20" : "border-gray-200 bg-[#F7F7F5]"} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <i class="ph-fill ph-youtube-logo text-red-600 text-lg shrink-0"></i>
+                                <h4 class="font-display font-bold text-sm sm:text-base text-[#111111] truncate">${escapeHtml(ch.name)}</h4>
+                                ${isCurrentlyPinned ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#111111] text-[#F3D54E] shrink-0">En antena</span>` : ""}
+                            </div>
+                            <p class="text-[11px] text-gray-500 truncate mt-0.5">${escapeHtml(ch.url)}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="emitFavoriteChannelNow('${ch.id}')" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] border border-[#111111] font-display font-extrabold text-xs uppercase tracking-wide flex items-center justify-center gap-1.5 shadow-sm active:scale-95">
+                                <i class="ph-fill ph-play text-sm"></i>
+                                <span>Emitir Ahora</span>
+                            </button>
+                            <button type="button" onclick="deleteFavoriteChannel('${ch.id}')" title="Borrar canal guardado" class="p-2.5 rounded-xl bg-white hover:bg-red-50 text-red-600 border border-gray-200">
+                                <i class="ph-bold ph-trash text-base"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // =====================================================================
+        // AUTENTICACIÓN GOOGLE ESTRICTA (islamayor.pv@gmail.com)
+        // =====================================================================
+        window.openAdminGate = function () {
+            if (currentUser && (currentUser.email || "").toLowerCase() === AUTHORIZED_EMAIL) {
+                document.getElementById("adminPanel").classList.remove("hidden");
+            } else {
+                document.getElementById("loginErrorBox").classList.add("hidden");
+                document.getElementById("loginModal").classList.remove("hidden");
+            }
+        };
+
+        window.closeLoginModal = function () {
+            document.getElementById("loginModal").classList.add("hidden");
+        };
+
+        function showLoginModalError(title, htmlMessage) {
+            const errBox = document.getElementById("loginErrorBox");
+            document.getElementById("loginModal").classList.remove("hidden");
+            document.getElementById("loginErrorTitle").textContent = title;
+            document.getElementById("loginErrorMessage").innerHTML = htmlMessage;
+            errBox.classList.remove("hidden");
+        }
+
+        function handleAuthError(error) {
+            if (!error) return;
+            console.error("Error de autenticación:", error);
+            const currentHost = window.location.hostname || window.location.origin;
+
+            if (error.code === "auth/unauthorized-domain") {
+                showLoginModalError(
+                    "Dominio no autorizado en Firebase",
+                    `Añade el dominio <code class="px-1.5 py-0.5 bg-red-100 rounded font-bold">${escapeHtml(currentHost)}</code> en <strong>Firebase Console &gt; Authentication &gt; Settings &gt; Authorized domains</strong>.`
+                );
+            } else if (error.code === "auth/popup-closed-by-user") {
+                showLoginModalError(
+                    "Inicio de sesión cancelado",
+                    "Se cerró la ventana de Google antes de completar el acceso."
+                );
+            } else {
+                showLoginModalError(
+                    "Error al conectar con Google",
+                    `Detalle técnico: ${escapeHtml(error.code || error.message || "Error desconocido")}`
+                );
+            }
+        }
+
+        window.loginWithGoogle = async function () {
+            const errBox = document.getElementById("loginErrorBox");
+            const btn = document.getElementById("googleLoginBtn");
+
+            errBox.classList.add("hidden");
+            btn.disabled = true;
+
+            const provider = new GoogleAuthProvider();
+            provider.setCustomParameters({
+                prompt: "select_account",
+                login_hint: AUTHORIZED_EMAIL
+            });
+
+            try {
+                const result = await signInWithPopup(auth, provider);
+                const email = (result.user.email || "").toLowerCase();
+
+                if (email !== AUTHORIZED_EMAIL) {
+                    await signOut(auth);
+                    currentUser = null;
+                    showLoginModalError(
+                        "Cuenta no autorizada",
+                        `Has iniciado sesión con <strong>${escapeHtml(email)}</strong>, pero el acceso está restringido exclusivamente a <strong>${AUTHORIZED_EMAIL}</strong>.`
+                    );
+                    return;
+                }
+
+                currentUser = result.user;
+                document.getElementById("adminEmailLabel").textContent = email;
+                closeLoginModal();
+                document.getElementById("adminPanel").classList.remove("hidden");
+                showToast("Sesión de administrador iniciada");
+
+            } catch (error) {
+                if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
+                    try {
+                        await signInWithRedirect(auth, provider);
+                        return;
+                    } catch (redirectError) {
+                        handleAuthError(redirectError);
+                    }
+                } else {
+                    handleAuthError(error);
+                }
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.logoutAdmin = async function () {
+            await signOut(auth);
+            currentUser = null;
+            closeAdminPanel();
+            showToast("Sesión cerrada");
+        };
+
+        window.closeAdminPanel = function () {
+            document.getElementById("adminPanel").classList.add("hidden");
+        };
+
+        // =====================================================================
+        // GESTIÓN DE PESTAÑAS DEL PANEL ADMIN
+        // =====================================================================
+        window.switchAdminTab = function (tab) {
+            ["photos", "youtube", "notices", "settings"].forEach((name) => {
+                const btn = document.getElementById(`tabBtn-${name}`);
+                const panel = document.getElementById(`tabContent-${name}`);
+                if (name === tab) {
+                    btn.classList.add("border-[#111111]", "text-[#111111]", "font-bold");
+                    btn.classList.remove("border-transparent", "text-gray-500");
+                    panel.classList.remove("hidden");
+                } else {
+                    btn.classList.remove("border-[#111111]", "text-[#111111]", "font-bold");
+                    btn.classList.add("border-transparent", "text-gray-500");
+                    panel.classList.add("hidden");
+                }
+            });
+        };
+
+        // =====================================================================
+        // SUBIDA Y COMPRESIÓN CANVAS DE FOTOS (< 380 KB PARA FIRESTORE)
+        // =====================================================================
+        window.handleFilesSelected = async function (event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            pendingCompressedImages = [];
+            const grid = document.getElementById("photoPickerPreviewGrid");
+            const emptyBox = document.getElementById("photoPickerEmpty");
+
+            emptyBox.classList.add("hidden");
+            grid.classList.remove("hidden");
+            grid.innerHTML = `<div class="col-span-full py-6 text-xs font-bold text-gray-600">Optimizando ${files.length} imagen(es)...</div>`;
+
+            for (const file of files) {
+                if (!file.type.startsWith("image/")) continue;
+                try {
+                    const compressed = await compressImageToBase64(file, 1280, 0.75);
+                    pendingCompressedImages.push(compressed);
+                } catch (err) {
+                    console.error("Error comprimiendo archivo:", err);
+                }
+            }
+
+            if (pendingCompressedImages.length === 0) {
+                grid.classList.add("hidden");
+                emptyBox.classList.remove("hidden");
+                showToast("No se pudo procesar ninguna imagen válida", true);
+                return;
+            }
+
+            grid.innerHTML = pendingCompressedImages.map((src) => `
+                <div class="aspect-square rounded-xl overflow-hidden bg-[#111111] border border-gray-300">
+                    <img src="${src}" class="w-full h-full object-cover" alt="Vista previa">
+                </div>
+            `).join("");
+        };
+
+        function compressImageToBase64(file, maxSide, initialQuality) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onerror = reject;
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onerror = reject;
+                    img.onload = () => {
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxSide || height > maxSide) {
+                            if (width >= height) {
+                                height = Math.round((height * maxSide) / width);
+                                width = maxSide;
+                            } else {
+                                width = Math.round((width * maxSide) / height);
+                                height = maxSide;
+                            }
+                        }
+
+                        const canvas = document.createElement("canvas");
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, width, height);
+
+                        let quality = initialQuality;
+                        let dataUrl = canvas.toDataURL("image/jpeg", quality);
+
+                        while (dataUrl.length > 380000 && quality > 0.4) {
+                            quality -= 0.1;
+                            dataUrl = canvas.toDataURL("image/jpeg", quality);
+                        }
+
+                        resolve(dataUrl);
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handleUploadPhotos = async function (event) {
+            event.preventDefault();
+            if (pendingCompressedImages.length === 0) {
+                showToast("Selecciona primero al menos una foto", true);
+                return;
+            }
+
+            const btn = document.getElementById("submitPhotosBtn");
+            const caption = document.getElementById("photoCaptionInput").value.trim();
+            const pinImmediately = document.getElementById("photoPinImmediatelyInput").checked;
+
+            btn.disabled = true;
+            btn.innerHTML = `<i class="ph-bold ph-spinner animate-spin text-xl"></i><span>Subiendo (${pendingCompressedImages.length})...</span>`;
+
+            try {
+                if (pinImmediately) {
+                    await clearExistingPins();
+                }
+
+                for (let i = 0; i < pendingCompressedImages.length; i++) {
+                    await addDoc(collection(db, "cartelera_slides"), {
+                        type: "image",
+                        imageData: pendingCompressedImages[i],
+                        caption: caption,
+                        active: true,
+                        pinned: pinImmediately && i === 0,
+                        createdAtMillis: Date.now() + i,
+                        createdAt: serverTimestamp()
+                    });
+                }
+
+                document.getElementById("uploadPhotosForm").reset();
+                pendingCompressedImages = [];
+                document.getElementById("photoPickerPreviewGrid").classList.add("hidden");
+                document.getElementById("photoPickerEmpty").classList.remove("hidden");
+
+                showToast(pinImmediately ? "¡Cartel fijado en pantalla!" : "¡Fotos publicadas en la cartelera!");
+            } catch (error) {
+                console.error("Error guardando diapositivas:", error);
+                showToast(
+                    error.code === "permission-denied"
+                        ? "Permiso denegado en Firestore"
+                        : "Error al publicar las fotos",
+                    true
+                );
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="ph-bold ph-cloud-arrow-up text-xl"></i><span>Publicar Foto(s)</span>`;
+            }
+        };
+
+        // =====================================================================
+        // PUBLICAR VÍDEO O LISTA DE YOUTUBE PUNTUAL
+        // =====================================================================
+        window.handleAddYoutube = async function (event) {
+            event.preventDefault();
+            const rawUrl = document.getElementById("youtubeUrlInput").value.trim();
+            const caption = document.getElementById("youtubeCaptionInput").value.trim();
+            const pinImmediately = document.getElementById("youtubePinImmediatelyInput").checked;
+
+            const parsed = parseYouTubeUrl(rawUrl);
+            if (!parsed) {
+                showToast("Enlace de YouTube no válido. Copia la URL del vídeo o lista.", true);
+                return;
+            }
+
+            const btn = document.getElementById("submitYoutubeBtn");
+            btn.disabled = true;
+
+            try {
+                if (pinImmediately) {
+                    await clearExistingPins();
+                }
+
+                await addDoc(collection(db, "cartelera_slides"), {
+                    type: "youtube",
+                    youtubeUrl: rawUrl,
+                    embedUrl: parsed.embedUrl,
+                    youtubeEmbedUrl: parsed.embedUrl,
+                    thumbnailUrl: parsed.thumbnailUrl,
+                    caption: caption || (parsed.isPlaylist ? "Lista de reproducción · Punto Vuela" : "Vídeo · Punto Vuela Isla Mayor"),
+                    active: true,
+                    pinned: pinImmediately,
+                    createdAtMillis: Date.now(),
+                    createdAt: serverTimestamp()
+                });
+
+                document.getElementById("youtubeAddForm").reset();
+                document.getElementById("youtubePinImmediatelyInput").checked = true;
+                showToast("¡Vídeo de YouTube añadido a la cartelera!");
+            } catch (error) {
+                console.error("Error guardando vídeo YouTube:", error);
+                showToast("Error al guardar el vídeo de YouTube", true);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        // =====================================================================
+        // GESTIÓN DE CHINCHETA ("FIJAR EN PANTALLA" / VOLVER A ROTACIÓN)
+        // =====================================================================
+        async function clearExistingPins() {
+            const currentlyPinned = allSlides.filter(s => s.pinned === true);
+            for (const item of currentlyPinned) {
+                await updateDoc(doc(db, "cartelera_slides", item.id), { pinned: false });
+            }
+        }
+
+        window.togglePinSlide = async function (id, currentlyPinned) {
+            try {
+                if (currentlyPinned) {
+                    await updateDoc(doc(db, "cartelera_slides", id), { pinned: false });
+                    showToast("Cartel desfijado · Vuelve la rotación aleatoria");
+                } else {
+                    await clearExistingPins();
+                    await updateDoc(doc(db, "cartelera_slides", id), { pinned: true, active: true });
+                    showToast("¡Cartel fijado como único en pantalla!");
+                }
+            } catch (error) {
+                console.error("Error al fijar/desfijar:", error);
+                showToast("Error al cambiar el estado fijado", true);
+            }
+        };
+
+        window.unpinAllSlides = async function () {
+            try {
+                await clearExistingPins();
+                showToast("Vuelve la presentación aleatoria normal");
+            } catch (error) {
+                console.error(error);
+                showToast("Error al restaurar rotación", true);
+            }
+        };
+
+        function renderAdminSlidesList() {
+            renderSavedChannelsList();
+            const list = document.getElementById("adminSlidesList");
+            if (allSlides.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">
+                        No hay fotos ni vídeos subidos todavía. Se muestra la portada de bienvenida del Punto Vuela.
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = allSlides.map((slide) => {
+                const isActive = slide.active !== false;
+                const isPinned = slide.pinned === true;
+                const isYoutube = slide.type === "youtube";
+
+                const thumbHtml = isYoutube
+                    ? (slide.thumbnailUrl
+                        ? `<div class="relative w-16 h-12 rounded-xl overflow-hidden bg-[#111111] shrink-0">
+                               <img src="${slide.thumbnailUrl}" alt="" class="w-full h-full object-cover">
+                               <span class="absolute inset-0 bg-black/35 flex items-center justify-center text-white"><i class="ph-fill ph-youtube-logo text-xl text-red-500"></i></span>
+                           </div>`
+                        : `<div class="w-16 h-12 rounded-xl bg-red-600 text-white flex items-center justify-center shrink-0">
+                               <i class="ph-fill ph-youtube-logo text-2xl"></i>
+                           </div>`)
+                    : `<img src="${slide.imageData}" alt="" class="w-16 h-12 rounded-xl object-cover bg-[#111111] shrink-0">`;
+
+                return `
+                    <div class="bg-white p-3.5 rounded-2xl shadow-sm border-2 ${isPinned ? "border-[#111111] bg-[#F3D54E]/15" : "border-gray-200"} flex items-center justify-between gap-2.5 ${isActive || isPinned ? "" : "opacity-60"}">
+                        <div class="flex items-center gap-3 min-w-0">
+                            ${thumbHtml}
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    ${isPinned ? `
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#F3D54E] text-[#111111] border border-[#111111]">
+                                            <i class="ph-fill ph-push-pin"></i> Fijado
+                                        </span>
+                                    ` : `
+                                        <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${isActive ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-700"}">
+                                            ${isActive ? "En rotación" : "Oculto"}
+                                        </span>
+                                    `}
+                                    ${isYoutube ? `<span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-red-100 text-red-700">YouTube</span>` : ""}
+                                </div>
+                                <p class="text-sm font-bold text-[#111111] truncate">
+                                    ${escapeHtml(slide.caption || "Sin título")}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="togglePinSlide('${slide.id}', ${isPinned})" title="${isPinned ? "Quitar fijado y volver a rotación" : "Fijar solo este cartel en pantalla"}" class="p-2.5 rounded-xl ${isPinned ? "bg-[#111111] text-[#F3D54E]" : "bg-[#F3D54E]/35 text-[#111111] hover:bg-[#F3D54E]"} transition-colors">
+                                <i class="${isPinned ? "ph-fill" : "ph-bold"} ph-push-pin text-lg"></i>
+                            </button>
+
+                            <button type="button" onclick="toggleSlideActive('${slide.id}', ${isActive})" title="${isActive ? "Ocultar de la rotación" : "Incluir en la rotación"}" class="p-2.5 rounded-xl ${isActive ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600"} hover:opacity-80">
+                                <i class="ph-bold ${isActive ? "ph-eye" : "ph-eye-slash"} text-lg"></i>
+                            </button>
+
+                            <button type="button" onclick="deleteSlide('${slide.id}')" title="Eliminar definitivamente" class="p-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100">
+                                <i class="ph-bold ph-trash text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        window.toggleSlideActive = async function (id, currentActive) {
+            try {
+                await updateDoc(doc(db, "cartelera_slides", id), {
+                    active: !currentActive,
+                    pinned: false
+                });
+                showToast(!currentActive ? "Activado en pantalla" : "Ocultado de la pantalla");
+            } catch (error) {
+                console.error(error);
+                showToast("Error al actualizar estado", true);
+            }
+        };
+
+        window.deleteSlide = async function (id) {
+            try {
+                await deleteDoc(doc(db, "cartelera_slides", id));
+                showToast("Elemento eliminado");
+            } catch (error) {
+                console.error(error);
+                showToast("Error al eliminar", true);
+            }
+        };
+
+        // =====================================================================
+        // CRUD DE AVISOS Y HORARIOS (cartelera_avisos)
+        // =====================================================================
+        window.handleSaveNotice = async function (event) {
+            event.preventDefault();
+            const editingId = document.getElementById("editingNoticeId").value;
+            const title = document.getElementById("noticeTitleInput").value.trim();
+            const schedule = document.getElementById("noticeScheduleInput").value.trim();
+            const body = document.getElementById("noticeBodyInput").value.trim();
+            const highlight = document.getElementById("noticeHighlightInput").checked;
+
+            if (!title || !body) return;
+
+            const btn = document.getElementById("submitNoticeBtn");
+            btn.disabled = true;
+
+            try {
+                if (editingId) {
+                    await updateDoc(doc(db, "cartelera_avisos", editingId), {
+                        title,
+                        schedule,
+                        body,
+                        highlight
+                    });
+                    showToast("Aviso actualizado");
+                } else {
+                    await addDoc(collection(db, "cartelera_avisos"), {
+                        title,
+                        schedule,
+                        body,
+                        highlight,
+                        createdAtMillis: Date.now(),
+                        createdAt: serverTimestamp()
+                    });
+                    showToast("¡Aviso publicado en pantalla!");
+                }
+                resetNoticeForm();
+            } catch (error) {
+                console.error("Error guardando aviso:", error);
+                showToast("Error al guardar el aviso", true);
+            } finally {
+                btn.disabled = false;
+            }
+        };
+
+        window.editNotice = function (id) {
+            const target = allNotices.find(n => n.id === id);
+            if (!target) return;
+
+            document.getElementById("editingNoticeId").value = target.id;
+            document.getElementById("noticeTitleInput").value = target.title || "";
+            document.getElementById("noticeScheduleInput").value = target.schedule || "";
+            document.getElementById("noticeBodyInput").value = target.body || "";
+            document.getElementById("noticeHighlightInput").checked = target.highlight !== false;
+
+            document.getElementById("noticeFormHeading").textContent = "Editar Aviso";
+            document.getElementById("submitNoticeBtnText").textContent = "Guardar Cambios";
+            document.getElementById("cancelEditNoticeBtn").classList.remove("hidden");
+
+            document.getElementById("noticeEditorForm").scrollIntoView({ behavior: "smooth" });
+        };
+
+        window.resetNoticeForm = function () {
+            document.getElementById("noticeEditorForm").reset();
+            document.getElementById("editingNoticeId").value = "";
+            document.getElementById("noticeHighlightInput").checked = true;
+            document.getElementById("noticeFormHeading").textContent = "Nuevo Aviso / Horario";
+            document.getElementById("submitNoticeBtnText").textContent = "Publicar Aviso";
+            document.getElementById("cancelEditNoticeBtn").classList.add("hidden");
+        };
+
+        window.deleteNotice = async function (id) {
+            try {
+                await deleteDoc(doc(db, "cartelera_avisos", id));
+                if (document.getElementById("editingNoticeId").value === id) {
+                    resetNoticeForm();
+                }
+                showToast("Aviso eliminado");
+            } catch (error) {
+                console.error(error);
+                showToast("Error al eliminar el aviso", true);
+            }
+        };
+
+        function renderAdminNoticesList() {
+            const list = document.getElementById("adminNoticesList");
+            if (allNotices.length === 0) {
+                list.innerHTML = `
+                    <div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">
+                        No hay avisos personalizados. Se muestran los horarios de ejemplo por defecto.
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = allNotices.map((notice) => `
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-200 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-2.5 h-2.5 rounded-full ${notice.highlight !== false ? "bg-[#F3D54E] ring-2 ring-[#111111]" : "bg-[#111111]"}"></span>
+                            <span class="text-xs font-bold text-gray-500 truncate">${escapeHtml(notice.schedule || "Aviso general")}</span>
+                        </div>
+                        <h5 class="font-bold text-sm text-[#111111] truncate">${escapeHtml(notice.title || "")}</h5>
+                        <p class="text-xs text-gray-600 truncate">${escapeHtml(notice.body || "")}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="editNotice('${notice.id}')" title="Editar aviso" class="p-2.5 rounded-xl bg-gray-100 text-[#111111] hover:bg-[#F3D54E]">
+                            <i class="ph-bold ph-pencil-simple text-lg"></i>
+                        </button>
+                        <button type="button" onclick="deleteNotice('${notice.id}')" title="Eliminar aviso" class="p-2.5 rounded-xl bg-red-50 text-red-600 hover:bg-red-100">
+                            <i class="ph-bold ph-trash text-lg"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // =====================================================================
+        // AJUSTES DE ROTACIÓN Y UTILIDADES
+        // =====================================================================
+        window.setRotationSeconds = async function (sec) {
+            rotationSeconds = sec;
+            localStorage.setItem("pv_islamayor_rotation_sec", String(sec));
+            updateRotationButtonsUI();
+            restartSlideTimer();
+
+            try {
+                await setDoc(doc(db, "cartelera_config", "general"), { rotationSeconds: sec }, { merge: true });
+                showToast(`Rotación actualizada a ${sec} segundos`);
+            } catch (err) {
+                showToast(`Rotación fijada en ${sec}s en este dispositivo`);
+            }
+        };
+
+        function updateRotationButtonsUI() {
+            document.getElementById("footerIntervalLabel").textContent = `Rotación aleatoria: ${rotationSeconds}s`;
+            document.querySelectorAll(".rotation-opt-btn").forEach((btn) => {
+                const val = Number(btn.getAttribute("data-sec"));
+                if (val === rotationSeconds) {
+                    btn.classList.add("border-[#111111]", "bg-[#F3D54E]");
+                    btn.classList.remove("border-gray-200");
+                } else {
+                    btn.classList.remove("border-[#111111]", "bg-[#F3D54E]");
+                    btn.classList.add("border-gray-200");
+                }
+            });
+        }
+
+        window.toggleFullscreen = function () {
+            const icon = document.getElementById("fullscreenIcon");
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen().catch(() => {});
+                icon.className = "ph-bold ph-arrows-in text-lg";
+            } else if (document.exitFullscreen) {
+                document.exitFullscreen();
+                icon.className = "ph-bold ph-arrows-out text-lg";
+            }
+        };
+
+        function showToast(message, isError = false) {
+            const banner = document.getElementById("toastBanner");
+            const icon = document.getElementById("toastIcon");
+            const text = document.getElementById("toastText");
+
+            text.textContent = message;
+            icon.className = isError
+                ? "ph-bold ph-warning-circle text-xl text-red-400 shrink-0"
+                : "ph-bold ph-check-circle text-xl text-[#F3D54E] shrink-0";
+
+            banner.classList.remove("hidden");
+            banner.classList.add("flex");
+
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add("hidden");
+                banner.classList.remove("flex");
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement("div");
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
