@@ -215,17 +215,11 @@
             </div>
         </header>
 
-        <!-- BANNER DE AVISOS RÁPIDOS DE ALTO CONTRASTE (SE MUESTRA SI HAY AVISOS ACTIVOS) -->
-        <div id="activeNoticesBanner" class="hidden relative z-10 bg-[#F3D54E] text-[#111111] border-b-4 border-[#111111] px-4 py-3 sm:px-7 shadow-md shrink-0">
-            <div id="activeNoticesBannerContent" class="max-w-7xl mx-auto flex flex-col gap-2.5">
-                <!-- Renderizado dinámico de avisos activos -->
-            </div>
-        </div>
+        <!-- ÁREA PRINCIPAL EN DOS COLUMNAS: MULTIMEDIA (72% / 100%) + COLUMNA DERECHA DE AVISOS (28%) -->
+        <main class="relative z-10 flex-1 p-3 sm:p-5 md:p-6 flex flex-col lg:flex-row gap-4 md:gap-5 overflow-hidden">
 
-        <!-- ÁREA PRINCIPAL DE EMISIÓN (PRIORIDAD 1: FIJADO | PRIORIDAD 2: CARRUSEL VISIBLE) -->
-        <main class="relative z-10 flex-1 p-3 sm:p-5 md:p-6 flex flex-col overflow-hidden">
-
-            <section class="flex-1 flex flex-col bg-[#111111] rounded-3xl overflow-hidden shadow-xl border-2 border-[#111111] relative min-h-[340px]">
+            <!-- COLUMNA IZQUIERDA: REPRODUCTOR / CARRUSEL AL 100% DE LA ALTURA DISPONIBLE -->
+            <section id="mediaMainColumn" class="w-full flex-1 flex flex-col bg-[#111111] rounded-3xl overflow-hidden shadow-xl border-2 border-[#111111] relative min-h-[340px] transition-all duration-300">
                 <!-- Barra de progreso de tiempo de diapositiva -->
                 <div class="w-full h-1.5 bg-white/15 z-20 shrink-0">
                     <div id="slideProgressBar" class="h-full bg-[#F3D54E] w-0"></div>
@@ -267,6 +261,40 @@
                     </div>
                 </div>
             </section>
+
+            <!-- COLUMNA DERECHA FIJA (28% EN PANORÁMICO): SOLO VISIBLE SI HAY AVISOS ACTIVOS -->
+            <aside id="activeNoticesSidebar" class="hidden w-full lg:w-[28%] lg:min-w-[300px] lg:max-w-[420px] flex-col bg-[#F7F7F5] rounded-3xl border-2 border-[#111111] shadow-xl overflow-hidden shrink-0">
+                <!-- Cabecera de la columna de avisos -->
+                <div class="bg-[#F3D54E] text-[#111111] px-5 py-3.5 border-b-2 border-[#111111] flex items-center justify-between shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-xl bg-[#111111] text-[#F3D54E] flex items-center justify-center shrink-0">
+                            <i data-lucide="megaphone" class="w-4 h-4 stroke-[2.5]"></i>
+                        </div>
+                        <h2 class="font-display font-black text-base uppercase tracking-wider">
+                            Avisos del Centro
+                        </h2>
+                    </div>
+                    <span id="activeNoticesCountPill" class="px-2.5 py-0.5 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-xs">
+                        0
+                    </span>
+                </div>
+
+                <!-- Listado vertical con scroll interno suave para no encoger nunca el vídeo -->
+                <div id="activeNoticesSidebarContent" class="flex-1 overflow-y-auto p-4 space-y-3.5">
+                    <!-- Renderizado dinámico de avisos activos -->
+                </div>
+
+                <!-- Detalle gráfico local de Isla Mayor al pie de la columna lateral -->
+                <div class="bg-white border-t border-gray-200 px-4 py-2.5 flex items-center justify-between text-[11px] font-bold text-[#111111]/70 shrink-0">
+                    <span class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-[#F3D54E] border border-[#111111]"></span>
+                        Isla Mayor · Marismas del Guadalquivir
+                    </span>
+                    <svg class="w-7 h-4 text-[#111111]/60 shrink-0" viewBox="0 0 64 32" fill="currentColor" aria-hidden="true">
+                        <path d="M4,20 Q21,5 34,16 Q45,8 60,12 Q45,16 35,21 Q21,13 4,20 Z"/>
+                    </svg>
+                </div>
+            </aside>
 
         </main>
 
@@ -756,431 +784,44 @@
         }
 
         // =====================================================================
-        // INICIALIZACIÓN, MANIFEST MÓVIL Y RELOJ EN TIEMPO REAL
-        // =====================================================================
-        document.addEventListener("DOMContentLoaded", () => {
-            refreshLucideIcons();
-            initMobileWebManifest();
-            initClock();
-            updateRotationButtonsUI();
-            initAuthAndFirestore();
-        });
-
-        function initMobileWebManifest() {
-            try {
-                const baseUrl = new URL("./", window.location.href).href;
-                const iconUrl = new URL("./pv_islamayor.png", window.location.href).href;
-                const manifestObj = {
-                    name: "Punto Vuela Isla Mayor · Cartelera",
-                    short_name: "PV Isla Mayor",
-                    start_url: baseUrl,
-                    display: "standalone",
-                    background_color: "#111111",
-                    theme_color: "#111111",
-                    icons: [
-                        { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any maskable" },
-                        { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-                    ]
-                };
-                const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-                const manifestUrl = URL.createObjectURL(blob);
-                const linkEl = document.getElementById("dynamicManifestLink");
-                if (linkEl) linkEl.href = manifestUrl;
-            } catch (e) {
-                console.warn("Manifest dinámico no disponible:", e);
-            }
-        }
-
-        function initClock() {
-            const tick = () => {
-                const now = new Date();
-                document.getElementById("clockTime").textContent = now.toLocaleTimeString("es-ES", {
-                    hour: "2-digit",
-                    minute: "2-digit"
-                });
-                document.getElementById("clockDate").textContent = now.toLocaleDateString("es-ES", {
-                    weekday: "long",
-                    day: "numeric",
-                    month: "long",
-                    year: "numeric"
-                });
-            };
-            tick();
-            setInterval(tick, 1000);
-        }
-
-        function updateSyncBadge(ok, text) {
-            const dot = document.getElementById("syncStatusDot");
-            const label = document.getElementById("syncStatusText");
-            label.textContent = text;
-            dot.className = ok
-                ? "w-2 h-2 rounded-full bg-[#F3D54E] animate-pulse"
-                : "w-2 h-2 rounded-full bg-red-500";
-        }
-
-        // =====================================================================
-        // CONTROL DE AUDIO PARA YOUTUBE Y AJUSTE DE IMAGEN
-        // =====================================================================
-        window.toggleDisplayAudio = function () {
-            audioEnabled = !audioEnabled;
-            const iconWrap = document.getElementById("soundToggleIconWrap");
-            const label = document.getElementById("soundToggleLabel");
-            const btn = document.getElementById("soundToggleBtn");
-
-            if (audioEnabled) {
-                iconWrap.innerHTML = `<i data-lucide="volume-2" class="w-5 h-5"></i>`;
-                iconWrap.className = "flex items-center text-[#111111]";
-                label.textContent = "Sonido Activado";
-                btn.className = "p-2.5 sm:px-3 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] transition-all active:scale-95 flex items-center gap-1.5 shadow-sm";
-                showToast("Sonido activado para vídeos de YouTube");
-            } else {
-                iconWrap.innerHTML = `<i data-lucide="volume-x" class="w-5 h-5"></i>`;
-                iconWrap.className = "flex items-center text-[#F3D54E]";
-                label.textContent = "Activar Sonido";
-                btn.className = "p-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all active:scale-95 flex items-center gap-1.5 border border-white/15";
-                showToast("Sonido silenciado");
-            }
-            refreshLucideIcons();
-
-            if (pinnedState && pinnedState.tipo === "youtube") {
-                activeRenderedSignature = "";
-                renderMainDisplay();
-            }
-        };
-
-        window.toggleImageFitMode = function () {
-            imageFitMode = imageFitMode === "contain" ? "cover" : "contain";
-            localStorage.setItem("pv_islamayor_fit", imageFitMode);
-            activeRenderedSignature = "";
-            renderMainDisplay();
-            showToast(imageFitMode === "cover" ? "Ajuste: Rellenar pantalla" : "Ajuste: Imagen completa");
-        };
-
-        // =====================================================================
-        // CONEXIÓN CON FIREBASE AUTH Y FIRESTORE EN TIEMPO REAL (onSnapshot)
-        // =====================================================================
-        function initAuthAndFirestore() {
-            getRedirectResult(auth)
-                .then(async (result) => {
-                    if (result && result.user) {
-                        const email = (result.user.email || "").toLowerCase();
-                        if (email === AUTHORIZED_EMAIL) {
-                            currentUser = result.user;
-                            document.getElementById("adminEmailLabel").textContent = email;
-                            document.getElementById("loginModal").classList.add("hidden");
-                            document.getElementById("adminPanel").classList.remove("hidden");
-                            showToast("Sesión de administrador iniciada");
-                        } else {
-                            await signOut(auth);
-                            currentUser = null;
-                            showLoginModalError(
-                                "Cuenta no autorizada",
-                                `Has iniciado sesión con <strong>${escapeHtml(email)}</strong>, pero el acceso está restringido exclusivamente a <strong>${AUTHORIZED_EMAIL}</strong>.`
-                            );
-                        }
-                    }
-                })
-                .catch((error) => handleAuthError(error));
-
-            onAuthStateChanged(auth, async (user) => {
-                if (user && user.email && user.email.toLowerCase() === AUTHORIZED_EMAIL) {
-                    currentUser = user;
-                    document.getElementById("adminEmailLabel").textContent = user.email;
-                } else {
-                    currentUser = null;
-                    if (user) {
-                        await signOut(auth);
-                    }
-                }
-            });
-
-            // 1. Escuchar estado de emisión fijada ('cartelera_estado/actual')
-            onSnapshot(doc(db, "cartelera_estado", "actual"), (docSnap) => {
-                updateSyncBadge(true, "En directo");
-                if (docSnap.exists() && docSnap.data().activo === true) {
-                    pinnedState = docSnap.data();
-                } else {
-                    pinnedState = null;
-                }
-                renderMainDisplay();
-                updateAdminAllViews();
-            }, (err) => {
-                console.error("Error en cartelera_estado:", err);
-                updateSyncBadge(false, "Error de red");
-            });
-
-            // 2. Escuchar colección de carteles/fotos ('cartelera_fotos')
-            onSnapshot(collection(db, "cartelera_fotos"), (snapshot) => {
-                updateSyncBadge(true, "En directo");
-                const items = [];
-                snapshot.forEach((docSnap) => {
-                    items.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                allFotos = items;
-                rebuildCarouselSlides();
-                renderMainDisplay();
-                updateAdminAllViews();
-            }, (err) => {
-                console.error("Error en cartelera_fotos:", err);
-                updateSyncBadge(false, "Error de permisos");
-            });
-
-            // 3. Escuchar colección de avisos rápidos ('cartelera_avisos')
-            onSnapshot(collection(db, "cartelera_avisos"), (snapshot) => {
-                const items = [];
-                snapshot.forEach((docSnap) => {
-                    items.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                allAvisos = items;
-                renderActiveNoticesBanner();
-                renderAdminNoticesList();
-            }, (err) => {
-                console.error("Error en cartelera_avisos:", err);
-            });
-
-            // 4. Escuchar colección de presentaciones de Canva ('cartelera_canva')
-            onSnapshot(collection(db, "cartelera_canva"), (snapshot) => {
-                const items = [];
-                snapshot.forEach((docSnap) => {
-                    items.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                allCanva = items;
-                renderSavedCanvaList();
-            }, (err) => {
-                console.error("Error en cartelera_canva:", err);
-            });
-
-            // 5. Escuchar colección de canales y vídeos de YouTube ('cartelera_canales')
-            onSnapshot(collection(db, "cartelera_canales"), (snapshot) => {
-                const items = [];
-                snapshot.forEach((docSnap) => {
-                    items.push({ id: docSnap.id, ...docSnap.data() });
-                });
-                items.sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                allCanales = items;
-                renderSavedYoutubeList();
-            }, (err) => {
-                console.error("Error en cartelera_canales:", err);
-            });
-
-            // 6. Escuchar configuración de rotación compartida
-            onSnapshot(doc(db, "cartelera_config", "general"), (docSnap) => {
-                if (docSnap.exists() && docSnap.data().rotationSeconds) {
-                    const remoteSec = Number(docSnap.data().rotationSeconds);
-                    if (remoteSec >= 3) {
-                        rotationSeconds = remoteSec;
-                        localStorage.setItem("pv_islamayor_rotation_sec", String(remoteSec));
-                        updateRotationButtonsUI();
-                        restartCarouselTimer();
-                    }
-                }
-            }, () => {});
-        }
-
-        // =====================================================================
-        // JERARQUÍA DE EMISIÓN EN PANTALLA (PRIORIDAD 1: FIJADO | 2: CARRUSEL)
-        // =====================================================================
-        function rebuildCarouselSlides() {
-            const visibles = allFotos.filter(f => f.visible === true && (f.imageData || f.url));
-            carouselSlides = visibles.length > 0 ? visibles : [WELCOME_SLIDE];
-            if (currentSlideIdx >= carouselSlides.length || currentSlideIdx < 0) {
-                currentSlideIdx = 0;
-            }
-        }
-
-        function renderMainDisplay() {
-            const stage = document.getElementById("slideStage");
-            const pinnedBanner = document.getElementById("pinnedModeBanner");
-            const pinnedLabel = document.getElementById("pinnedModeLabel");
-            const captionText = document.getElementById("slideCaptionText");
-            const counterBadge = document.getElementById("slideCounterBadge");
-            const dotsContainer = document.getElementById("slideDotsContainer");
-            const nextBtn = document.getElementById("nextSlideBtn");
-            const fitBtn = document.getElementById("imageFitToggleBtn");
-
-            // PRIORIDAD 1: ELEMENTO FIJADO EN 'cartelera_estado/actual'
-            if (pinnedState && pinnedState.activo === true) {
-                clearInterval(rotationTimer);
-                const progressBar = document.getElementById("slideProgressBar");
-                progressBar.classList.remove("progress-running");
-                progressBar.style.width = "100%";
-
-                pinnedBanner.classList.remove("hidden");
-                dotsContainer.classList.add("hidden");
-                nextBtn.classList.add("hidden");
-
-                const tipo = pinnedState.tipo;
-                const titulo = pinnedState.titulo || "Emisión Fijada · Punto Vuela";
-                captionText.textContent = titulo;
-                counterBadge.textContent = "FIJADO";
-
-                if (tipo === "youtube" && pinnedState.embedUrl) {
-                    pinnedLabel.textContent = "YouTube en Directo";
-                    fitBtn.classList.add("hidden");
-                    const signature = `pinned_yt_${pinnedState.refId || pinnedState.embedUrl}_${audioEnabled}`;
-                    if (signature === activeRenderedSignature) return;
-                    activeRenderedSignature = signature;
-
-                    const muteParam = audioEnabled ? "0" : "1";
-                    const sep = pinnedState.embedUrl.includes("?") ? "&" : "?";
-                    const fullSrc = `${pinnedState.embedUrl}${sep}autoplay=1&mute=${muteParam}&rel=0&playsinline=1`;
-
-                    stage.innerHTML = `
-                        <iframe
-                            src="${fullSrc}"
-                            title="${escapeHtml(titulo)}"
-                            class="w-full h-full border-0"
-                            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                            allowfullscreen>
-                        </iframe>
-                    `;
-                    return;
-                }
-
-                if (tipo === "canva" && pinnedState.embedUrl) {
-                    pinnedLabel.textContent = "Presentación Canva";
-                    fitBtn.classList.add("hidden");
-                    const signature = `pinned_canva_${pinnedState.refId || pinnedState.embedUrl}`;
-                    if (signature === activeRenderedSignature) return;
-                    activeRenderedSignature = signature;
-
-                    stage.innerHTML = `
-                        <iframe
-                            src="${pinnedState.embedUrl}"
-                            title="${escapeHtml(titulo)}"
-                            class="w-full h-full border-0 bg-white"
-                            allow="fullscreen"
-                            allowfullscreen>
-                        </iframe>
-                    `;
-                    return;
-                }
-
-                if (tipo === "foto_fija") {
-                    pinnedLabel.textContent = "Cartel Fijado";
-                    fitBtn.classList.remove("hidden");
-                    const fotoObj = allFotos.find(f => f.id === pinnedState.refId);
-                    const imgSrc = (fotoObj && (fotoObj.imageData || fotoObj.url)) || pinnedState.imageData || "";
-                    const signature = `pinned_foto_${pinnedState.refId}_${imageFitMode}_${imgSrc.slice(0, 32)}`;
-                    if (signature === activeRenderedSignature) return;
-                    activeRenderedSignature = signature;
-
-                    const fitClass = imageFitMode === "cover" ? "object-cover" : "object-contain";
-                    stage.innerHTML = `
-                        <img src="${imgSrc}"
-                             alt="${escapeHtml(titulo)}"
-                             class="slide-animate w-full h-full ${fitClass} max-h-full select-none">
-                    `;
-                    return;
-                }
-            }
-
-            // PRIORIDAD 2: CARRUSEL DE CARTELES CON 'visible === true'
-            pinnedBanner.classList.add("hidden");
-            fitBtn.classList.remove("hidden");
-
-            if (carouselSlides.length === 0) {
-                rebuildCarouselSlides();
-            }
-
-            const slide = carouselSlides[currentSlideIdx] || WELCOME_SLIDE;
-            const slideImg = slide.imageData || slide.url || WELCOME_SLIDE.imageData;
-            const slideTitle = slide.titulo || slide.caption || "Punto Vuela Isla Mayor";
-
-            captionText.textContent = slideTitle;
-            counterBadge.textContent = `${currentSlideIdx + 1} / ${carouselSlides.length}`;
-
-            if (carouselSlides.length > 1) {
-                nextBtn.classList.remove("hidden");
-                dotsContainer.classList.remove("hidden");
-                dotsContainer.classList.add("sm:flex");
-                dotsContainer.innerHTML = carouselSlides.map((_, idx) => `
-                    <button type="button" onclick="jumpToCarouselSlide(${idx})" aria-label="Ir a diapositiva ${idx + 1}" class="h-2 rounded-full transition-all ${idx === currentSlideIdx ? "w-6 bg-[#F3D54E]" : "w-2 bg-white/30 hover:bg-white/60"}"></button>
-                `).join("");
-            } else {
-                nextBtn.classList.add("hidden");
-                dotsContainer.classList.add("hidden");
-                dotsContainer.classList.remove("sm:flex");
-            }
-
-            const signature = `carousel_${slide.id}_${currentSlideIdx}_${imageFitMode}`;
-            if (signature === activeRenderedSignature) return;
-            activeRenderedSignature = signature;
-
-            const fitClass = imageFitMode === "cover" ? "object-cover" : "object-contain";
-            stage.innerHTML = `
-                <img src="${slideImg}"
-                     alt="${escapeHtml(slideTitle)}"
-                     class="slide-animate w-full h-full ${fitClass} max-h-full select-none">
-            `;
-
-            restartCarouselTimer();
-        }
-
-        window.showNextCarouselSlide = function () {
-            if (carouselSlides.length <= 1) return;
-            currentSlideIdx = (currentSlideIdx + 1) % carouselSlides.length;
-            renderMainDisplay();
-        };
-
-        window.jumpToCarouselSlide = function (idx) {
-            if (idx < 0 || idx >= carouselSlides.length) return;
-            currentSlideIdx = idx;
-            renderMainDisplay();
-        };
-
-        function restartCarouselTimer() {
-            clearInterval(rotationTimer);
-            const bar = document.getElementById("slideProgressBar");
-            bar.classList.remove("progress-running");
-            void bar.offsetWidth;
-
-            if (!pinnedState && carouselSlides.length > 1) {
-                bar.style.animationDuration = `${rotationSeconds}s`;
-                bar.classList.add("progress-running");
-                rotationTimer = setInterval(() => {
-                    window.showNextCarouselSlide();
-                }, rotationSeconds * 1000);
-            } else {
-                bar.style.width = "100%";
-            }
-        }
-
-        // =====================================================================
-        // BANNER DE AVISOS RÁPIDOS ACTIVOS EN LA PANTALLA PÚBLICA
+        // COLUMNA LATERAL DERECHA DE AVISOS ACTIVOS EN LA PANTALLA PÚBLICA
         // =====================================================================
         function renderActiveNoticesBanner() {
-            const banner = document.getElementById("activeNoticesBanner");
-            const content = document.getElementById("activeNoticesBannerContent");
+            const sidebar = document.getElementById("activeNoticesSidebar");
+            const mediaCol = document.getElementById("mediaMainColumn");
+            const content = document.getElementById("activeNoticesSidebarContent");
+            const countPill = document.getElementById("activeNoticesCountPill");
 
             const activeOnes = allAvisos.filter(a => a.activo === true);
 
             if (activeOnes.length === 0) {
-                banner.classList.add("hidden");
+                sidebar.classList.add("hidden");
+                sidebar.classList.remove("flex");
+                mediaCol.classList.remove("lg:w-[72%]");
                 content.innerHTML = "";
                 return;
             }
 
-            banner.classList.remove("hidden");
+            sidebar.classList.remove("hidden");
+            sidebar.classList.add("flex");
+            mediaCol.classList.add("lg:w-[72%]");
+            countPill.textContent = String(activeOnes.length);
+
             content.innerHTML = activeOnes.map((aviso) => `
-                <div class="flex items-start sm:items-center gap-3 bg-[#111111] text-white px-4 py-3 rounded-2xl shadow-md">
-                    <div class="w-9 h-9 rounded-xl bg-[#F3D54E] text-[#111111] flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
-                        <i data-lucide="clock" class="w-5 h-5 stroke-[2.5]"></i>
-                    </div>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="px-2 py-0.5 rounded bg-[#F3D54E] text-[#111111] font-display font-black text-[11px] uppercase tracking-wider">
+                <article class="bg-white border-2 border-[#111111] rounded-2xl p-4 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-1.5 h-full bg-[#F3D54E]"></div>
+                    <div class="pl-2 space-y-1.5">
+                        <div class="flex items-center gap-2">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#111111] text-[#F3D54E] font-display font-black text-[11px] uppercase tracking-wider">
+                                <i data-lucide="clock" class="w-3 h-3"></i>
                                 ${escapeHtml(aviso.titulo || "Aviso")}
                             </span>
-                            <p class="font-display font-bold text-base sm:text-xl text-white leading-snug">
-                                ${escapeHtml(aviso.mensaje || "")}
-                            </p>
                         </div>
+                        <p class="font-display font-bold text-base sm:text-lg text-[#111111] leading-snug break-words">
+                            ${escapeHtml(aviso.mensaje || "")}
+                        </p>
                     </div>
-                </div>
+                </article>
             `).join("");
 
             refreshLucideIcons();
