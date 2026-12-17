@@ -12,7 +12,6 @@
     <meta name="apple-mobile-web-app-title" content="PV Isla Mayor">
     <link rel="icon" type="image/png" href="./pv_islamayor.png">
     <link rel="apple-touch-icon" href="./pv_islamayor.png">
-    <link id="dynamicManifestLink" rel="manifest" href="">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -56,23 +55,15 @@
             font-family: 'Montserrat', sans-serif;
         }
 
-        /* Transición suave entre diapositivas */
         @keyframes slideTransition {
-            0% {
-                opacity: 0;
-                transform: scale(1.015);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1);
-            }
+            0% { opacity: 0; transform: scale(1.015); }
+            100% { opacity: 1; transform: scale(1); }
         }
 
         .slide-animate {
             animation: slideTransition 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        /* Barra de progreso lineal para el carrusel */
         @keyframes progressBarFill {
             from { width: 0%; }
             to { width: 100%; }
@@ -84,20 +75,10 @@
             animation-fill-mode: forwards;
         }
 
-        /* Scrollbars discretas */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(17, 17, 17, 0.22);
-            border-radius: 9999px;
-        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(17, 17, 17, 0.22); border-radius: 9999px; }
 
-        /* Ajuste a 100vh en pantallas grandes / TV */
         @media (min-width: 1024px) {
             .tv-viewport {
                 height: 100vh;
@@ -109,14 +90,11 @@
 </head>
 <body class="bg-white text-[#111111] antialiased selection:bg-[#F3D54E] selection:text-[#111111]">
 
-    <!-- ======================================================================= -->
-    <!-- VISTA PÚBLICA DE PANTALLA (ORDENADOR / MONITOR / TELEVISIÓN)            -->
-    <!-- ======================================================================= -->
+    <!-- VISTA PÚBLICA DE PANTALLA -->
     <div id="displayScreen" class="tv-viewport min-h-screen flex flex-col justify-between relative bg-white">
 
-        <!-- MARCAS DE AGUA VECTORIALES DE ISLA MAYOR (ARROZALES, AVES Y CANGREJO) -->
+        <!-- MARCAS DE AGUA VECTORIALES DE ISLA MAYOR -->
         <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden opacity-[0.055]">
-            <!-- Flamenco y Espigas de Arroz (Inferior izquierda) -->
             <svg class="absolute bottom-6 left-4 w-72 h-72 text-[#111111]" viewBox="0 0 240 240" fill="currentColor">
                 <path d="M98,42 C86,42 80,54 86,65 C92,76 110,82 110,98 C110,110 86,122 74,134 C62,146 74,162 98,162 L106,162 L106,218 L112,218 L112,162 L118,162 L134,188 L114,202 L118,207 L142,189 L124,160 C142,155 152,138 140,126 C128,114 118,110 118,95 C118,75 102,67 97,56 C95,50 99,47 104,48 C108,49 111,54 113,51 C115,49 108,42 98,42 Z"/>
                 <path d="M40,218 Q46,154 28,112 M40,218 Q56,160 52,118" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
@@ -126,8 +104,6 @@
                 <ellipse cx="53" cy="114" rx="4" ry="9" transform="rotate(15 53 114)"/>
                 <ellipse cx="51" cy="130" rx="4" ry="9" transform="rotate(10 51 130)"/>
             </svg>
-
-            <!-- Arrozales y Cangrejo Rojo de las Marismas (Inferior derecha) -->
             <svg class="absolute bottom-6 right-4 w-80 h-80 text-[#111111]" viewBox="0 0 260 260" fill="currentColor">
                 <path d="M205,240 C205,178 188,128 148,90" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round"/>
                 <ellipse cx="145" cy="87" rx="4.5" ry="10" transform="rotate(-45 145 87)"/>
@@ -137,7 +113,6 @@
                 <ellipse cx="138" cy="101" rx="4.5" ry="9" transform="rotate(-65 138 101)"/>
                 <ellipse cx="150" cy="115" rx="4.5" ry="9" transform="rotate(-60 150 115)"/>
                 <ellipse cx="161" cy="130" rx="4.5" ry="9" transform="rotate(-55 161 130)"/>
-
                 <g transform="translate(58, 155) scale(0.92)">
                     <ellipse cx="50" cy="55" rx="14" ry="22"/>
                     <path d="M40,75 L60,75 L64,95 L36,95 Z"/>
@@ -149,10 +124,9 @@
             </svg>
         </div>
 
-        <!-- CABECERA CORPORATIVA PUNTO VUELA -->
+        <!-- CABECERA CORPORATIVA -->
         <header class="relative z-10 bg-[#111111] text-white px-4 py-3 sm:px-7 md:px-9 md:py-3.5 flex items-center justify-between border-b-4 border-[#F3D54E] shadow-md shrink-0 gap-2">
             <div class="flex items-center gap-3 md:gap-4 min-w-0">
-                <!-- Logotipo oficial pv_islamayor.png con respaldo SVG -->
                 <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center text-[#111111] shrink-0 shadow-sm overflow-hidden border-2 border-[#F3D54E]">
                     <img src="./pv_islamayor.png" alt="Logo Punto Vuela Isla Mayor" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <div class="hidden w-full h-full bg-[#F3D54E] rounded-xl items-center justify-center">
@@ -162,7 +136,6 @@
                         </svg>
                     </div>
                 </div>
-
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <h1 class="font-display font-black text-base sm:text-xl md:text-2xl tracking-tight text-white uppercase truncate">
@@ -174,39 +147,28 @@
                         </span>
                     </div>
                     <p class="text-xs text-gray-300 font-medium hidden md:block truncate">
-                        Junta de Andalucía · Centro de Competencias Digitales · Tablón Informativo
+                        Junta de Andalucía · Centro de Competencias Digitales · Tablón Informativo Municipal
                     </p>
                 </div>
             </div>
 
-            <!-- RELOJ EN TIEMPO REAL Y CONTROLES DE PANTALLA / SONIDO / ADMIN -->
             <div class="flex items-center gap-2 sm:gap-4 shrink-0">
                 <div class="text-right hidden sm:block">
-                    <div id="clockTime" class="font-display font-extrabold text-xl md:text-2xl text-[#F3D54E] leading-none tracking-tight">
-                        --:--
-                    </div>
-                    <div id="clockDate" class="text-[11px] text-gray-300 font-medium capitalize mt-1">
-                        --
-                    </div>
+                    <div id="clockTime" class="font-display font-extrabold text-xl md:text-2xl text-[#F3D54E] leading-none tracking-tight">--:--</div>
+                    <div id="clockDate" class="text-[11px] text-gray-300 font-medium capitalize mt-1">--</div>
                 </div>
-
                 <div class="flex items-center gap-1.5 sm:gap-2 sm:border-l sm:border-white/15 sm:pl-4">
-                    <!-- Botón de Activar / Silenciar Sonido para YouTube -->
                     <button type="button" id="soundToggleBtn" onclick="toggleDisplayAudio()" title="Activar sonido para vídeos de YouTube" class="p-2.5 sm:px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all active:scale-95 flex items-center gap-1.5 border border-white/15">
                         <span id="soundToggleIconWrap" class="flex items-center text-[#F3D54E]">
                             <i data-lucide="volume-x" class="w-5 h-5"></i>
                         </span>
                         <span id="soundToggleLabel" class="hidden xl:inline text-xs font-bold">Activar Sonido</span>
                     </button>
-
-                    <!-- Botón Pantalla Completa -->
                     <button type="button" onclick="toggleFullscreen()" title="Pantalla completa" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-all active:scale-95">
                         <span id="fullscreenIconWrap" class="flex items-center">
                             <i data-lucide="maximize" class="w-5 h-5"></i>
                         </span>
                     </button>
-
-                    <!-- Botón Panel Administrador -->
                     <button type="button" onclick="openAdminGate()" title="Panel de Administración" class="p-2.5 sm:px-3.5 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] font-bold transition-all active:scale-95 shadow-sm flex items-center gap-1.5">
                         <i data-lucide="lock" class="w-4 h-4 stroke-[2.5]"></i>
                         <span class="hidden md:inline text-xs font-extrabold uppercase tracking-wider">Admin</span>
@@ -215,28 +177,22 @@
             </div>
         </header>
 
-        <!-- ÁREA PRINCIPAL EN DOS COLUMNAS: MULTIMEDIA (72% / 100%) + COLUMNA DERECHA DE AVISOS (28%) -->
+        <!-- ÁREA PRINCIPAL FIJA EN DOS COLUMNAS (72% MULTIMEDIA / 28% AVISOS) -->
         <main class="relative z-10 flex-1 p-3 sm:p-5 md:p-6 flex flex-col lg:flex-row gap-4 md:gap-5 overflow-hidden">
 
-            <!-- COLUMNA IZQUIERDA: REPRODUCTOR / CARRUSEL AL 100% DE LA ALTURA DISPONIBLE -->
-            <section id="mediaMainColumn" class="w-full flex-1 flex flex-col bg-[#111111] rounded-3xl overflow-hidden shadow-xl border-2 border-[#111111] relative min-h-[340px] transition-all duration-300">
-                <!-- Barra de progreso de tiempo de diapositiva -->
+            <!-- COLUMNA IZQUIERDA (SIEMPRE MISMO TAMAÑO): MULTIMEDIA -->
+            <section id="mediaMainColumn" class="w-full lg:w-[72%] flex flex-col bg-[#111111] rounded-3xl overflow-hidden shadow-xl border-2 border-[#111111] relative min-h-[340px]">
                 <div class="w-full h-1.5 bg-white/15 z-20 shrink-0">
                     <div id="slideProgressBar" class="h-full bg-[#F3D54E] w-0"></div>
                 </div>
 
-                <!-- Etiqueta flotante si hay un elemento fijado en pantalla (Foto, Canva o YouTube) -->
                 <div id="pinnedModeBanner" class="hidden absolute top-4 left-4 z-30 bg-[#F3D54E] text-[#111111] px-3.5 py-1.5 rounded-full font-display font-extrabold text-xs uppercase tracking-wider shadow-lg flex items-center gap-1.5 border-2 border-[#111111]">
                     <i data-lucide="pin" class="w-3.5 h-3.5 stroke-[2.5]"></i>
                     <span id="pinnedModeLabel">Fijado en Pantalla</span>
                 </div>
 
-                <!-- Lienzo principal (Imagen, Presentación Canva o Reproductor YouTube) -->
-                <div id="slideStage" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-[#111111]">
-                    <!-- Renderizado dinámico JS -->
-                </div>
+                <div id="slideStage" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden bg-[#111111]"></div>
 
-                <!-- Barra inferior con título, indicadores de diapositivas y controles rápidos -->
                 <div id="slideCaptionBar" class="relative z-20 bg-[#111111]/95 backdrop-blur-md text-white px-4 py-3 sm:px-6 border-t border-white/10 flex items-center justify-between gap-3 shrink-0">
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="w-2 h-7 rounded-full bg-[#F3D54E] shrink-0"></span>
@@ -244,14 +200,9 @@
                             Punto Vuela Isla Mayor
                         </p>
                     </div>
-
-                    <!-- Indicadores de puntos del carrusel -->
                     <div id="slideDotsContainer" class="hidden sm:flex items-center gap-1.5 shrink-0"></div>
-
                     <div class="flex items-center gap-2 shrink-0">
-                        <span id="slideCounterBadge" class="px-3 py-1 rounded-full bg-white/10 text-[#F3D54E] font-display font-bold text-xs sm:text-sm">
-                            1 / 1
-                        </span>
+                        <span id="slideCounterBadge" class="px-3 py-1 rounded-full bg-white/10 text-[#F3D54E] font-display font-bold text-xs sm:text-sm">1 / 1</span>
                         <button type="button" id="imageFitToggleBtn" onclick="toggleImageFitMode()" title="Alternar ajuste de imagen (Completa / Rellenar)" class="p-2 rounded-xl bg-white/10 hover:bg-[#F3D54E] hover:text-[#111111] text-white transition-colors">
                             <i data-lucide="scaling" class="w-4 h-4"></i>
                         </button>
@@ -262,48 +213,27 @@
                 </div>
             </section>
 
-            <!-- COLUMNA DERECHA FIJA (28% EN PANORÁMICO): SOLO VISIBLE SI HAY AVISOS ACTIVOS -->
-            <aside id="activeNoticesSidebar" class="hidden w-full lg:w-[28%] lg:min-w-[300px] lg:max-w-[420px] flex-col bg-[#F7F7F5] rounded-3xl border-2 border-[#111111] shadow-xl overflow-hidden shrink-0">
-                <!-- Cabecera de la columna de avisos -->
-                <div class="bg-[#F3D54E] text-[#111111] px-5 py-3.5 border-b-2 border-[#111111] flex items-center justify-between shrink-0">
-                    <div class="flex items-center gap-2.5">
-                        <div class="w-8 h-8 rounded-xl bg-[#111111] text-[#F3D54E] flex items-center justify-center shrink-0">
-                            <i data-lucide="megaphone" class="w-4 h-4 stroke-[2.5]"></i>
-                        </div>
-                        <h2 class="font-display font-black text-base uppercase tracking-wider">
-                            Avisos del Centro
-                        </h2>
-                    </div>
-                    <span id="activeNoticesCountPill" class="px-2.5 py-0.5 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-xs">
-                        0
-                    </span>
+            <!-- COLUMNA DERECHA (SIEMPRE VISIBLE): HORARIOS Y AVISOS -->
+            <aside id="activeNoticesSidebar" class="w-full lg:w-[28%] lg:min-w-[290px] flex flex-col bg-[#F7F7F5] rounded-3xl border border-gray-300 shadow-lg overflow-hidden shrink-0">
+                <div class="px-5 pt-4 pb-2.5 flex items-center gap-2.5 shrink-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#F3D54E] border border-[#111111] shrink-0"></span>
+                    <h2 class="font-display font-extrabold text-sm sm:text-base uppercase tracking-wider text-[#111111]">
+                        Horarios y Avisos
+                    </h2>
                 </div>
 
-                <!-- Listado vertical con scroll interno suave para no encoger nunca el vídeo -->
-                <div id="activeNoticesSidebarContent" class="flex-1 overflow-y-auto p-4 space-y-3.5">
-                    <!-- Renderizado dinámico de avisos activos -->
-                </div>
-
-                <!-- Detalle gráfico local de Isla Mayor al pie de la columna lateral -->
-                <div class="bg-white border-t border-gray-200 px-4 py-2.5 flex items-center justify-between text-[11px] font-bold text-[#111111]/70 shrink-0">
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-[#F3D54E] border border-[#111111]"></span>
-                        Isla Mayor · Marismas del Guadalquivir
-                    </span>
-                    <svg class="w-7 h-4 text-[#111111]/60 shrink-0" viewBox="0 0 64 32" fill="currentColor" aria-hidden="true">
-                        <path d="M4,20 Q21,5 34,16 Q45,8 60,12 Q45,16 35,21 Q21,13 4,20 Z"/>
-                    </svg>
+                <!-- Contenedor fijo para los 2 avisos visibles (1º amarillo, 2º blanco) -->
+                <div id="activeNoticesSidebarContent" class="flex-1 flex flex-col gap-3.5 px-4 pb-4 overflow-y-auto">
+                    <!-- Renderizado dinámico JS -->
                 </div>
             </aside>
-
         </main>
 
-        <!-- PIE DE PÁGINA DISCRETO CON ICONOGRAFÍA LOCAL -->
+        <!-- PIE DE PÁGINA -->
         <footer class="relative z-10 bg-white border-t border-gray-200 px-5 sm:px-8 py-2 flex items-center justify-between text-xs text-gray-600 shrink-0">
             <div class="flex items-center gap-2.5 font-medium truncate">
                 <span class="w-2 h-2 rounded-full bg-[#111111] shrink-0"></span>
-                <span class="truncate">Red de Puntos Vuela · Junta de Andalucía · Isla Mayor (Sevilla)</span>
-                <!-- Silueta minimalista de cigüeña en vuelo -->
+                <span class="truncate">Red de Puntos Vuela · Isla Mayor (Sevilla)</span>
                 <svg class="w-8 h-4 text-[#111111]/45 shrink-0 hidden sm:inline" viewBox="0 0 64 32" fill="currentColor" aria-hidden="true">
                     <path d="M4,20 Q21,5 34,16 Q45,8 60,12 Q45,16 35,21 Q21,13 4,20 Z"/>
                 </svg>
@@ -315,31 +245,20 @@
         </footer>
     </div>
 
-
-    <!-- ======================================================================= -->
-    <!-- MODAL DE INICIO DE SESIÓN CON GOOGLE (SOLO islamayor.pv@gmail.com)      -->
-    <!-- ======================================================================= -->
+    <!-- MODAL DE INICIO DE SESIÓN -->
     <div id="loginModal" class="hidden fixed inset-0 z-50 bg-[#111111]/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border-2 border-[#111111] relative">
             <button type="button" onclick="closeLoginModal()" class="absolute top-5 right-5 p-2 rounded-xl text-gray-500 hover:bg-gray-100 hover:text-[#111111]">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
-
             <div class="w-14 h-14 rounded-2xl bg-[#F3D54E] flex items-center justify-center text-[#111111] mb-5 shadow-sm">
                 <i data-lucide="shield-check" class="w-8 h-8"></i>
             </div>
-
-            <h2 class="font-display font-black text-2xl text-[#111111] mb-2">
-                Acceso Administración
-            </h2>
+            <h2 class="font-display font-black text-2xl text-[#111111] mb-2">Acceso Administración</h2>
             <p class="text-sm text-gray-600 mb-5 leading-relaxed">
-                Controla los carteles, avisos rápidos, presentaciones de Canva y canales de YouTube desde tu móvil u ordenador. Acceso exclusivo para:
-                <span class="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-[#F7F7F5] border border-gray-200 font-mono text-xs font-bold text-[#111111]">
-                    islamayor.pv@gmail.com
-                </span>
+                Controla los carteles, avisos rápidos, presentaciones de Canva y canales de YouTube. Acceso exclusivo para:
+                <span class="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-[#F7F7F5] border border-gray-200 font-mono text-xs font-bold text-[#111111]">islamayor.pv@gmail.com</span>
             </p>
-
-            <!-- Caja de error detallada -->
             <div id="loginErrorBox" class="hidden mb-5 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm space-y-1.5">
                 <div class="font-bold flex items-center gap-1.5 text-red-700">
                     <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
@@ -347,7 +266,6 @@
                 </div>
                 <p id="loginErrorMessage" class="leading-relaxed"></p>
             </div>
-
             <button type="button" id="googleLoginBtn" onclick="loginWithGoogle()" class="w-full py-3.5 px-5 rounded-2xl bg-[#111111] hover:bg-black text-white font-bold text-base flex items-center justify-center gap-3 shadow-lg transition-all active:scale-[0.98] disabled:opacity-60">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24">
                     <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.7l3.1-3.1C17.3 1.8 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
@@ -360,10 +278,7 @@
         </div>
     </div>
 
-
-    <!-- ======================================================================= -->
-    <!-- MODAL DE CONFIRMACIÓN DE BORRADO (SIN alert/confirm NATIVOS)            -->
-    <!-- ======================================================================= -->
+    <!-- MODAL DE CONFIRMACIÓN DE BORRADO -->
     <div id="confirmDeleteModal" class="hidden fixed inset-0 z-[70] bg-[#111111]/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-[#111111] space-y-4">
             <div class="flex items-center gap-3 text-red-600">
@@ -372,27 +287,16 @@
                 </div>
                 <h3 class="font-display font-extrabold text-lg text-[#111111]">¿Confirmar eliminación?</h3>
             </div>
-            <p id="confirmDeleteMessage" class="text-sm text-gray-600 leading-relaxed">
-                Esta acción eliminará el elemento permanentemente de la biblioteca.
-            </p>
+            <p id="confirmDeleteMessage" class="text-sm text-gray-600 leading-relaxed">Esta acción eliminará el elemento permanentemente.</p>
             <div class="flex items-center gap-2.5 pt-2">
-                <button type="button" onclick="closeConfirmDeleteModal()" class="flex-1 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#111111] font-bold text-sm">
-                    Cancelar
-                </button>
-                <button type="button" id="confirmDeleteExecuteBtn" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm">
-                    Sí, eliminar
-                </button>
+                <button type="button" onclick="closeConfirmDeleteModal()" class="flex-1 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#111111] font-bold text-sm">Cancelar</button>
+                <button type="button" id="confirmDeleteExecuteBtn" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-sm">Sí, eliminar</button>
             </div>
         </div>
     </div>
 
-
-    <!-- ======================================================================= -->
-    <!-- PANEL DE ADMINISTRACIÓN MÓVIL-FIRST (4 PESTAÑAS + ESTADO EN DIRECTO)    -->
-    <!-- ======================================================================= -->
+    <!-- PANEL DE ADMINISTRACIÓN -->
     <div id="adminPanel" class="hidden fixed inset-0 z-50 bg-[#F7F7F5] flex flex-col overflow-hidden">
-
-        <!-- Cabecera del Panel Admin -->
         <header class="bg-[#111111] text-white px-4 py-3 sm:px-6 flex items-center justify-between border-b-4 border-[#F3D54E] shrink-0">
             <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
@@ -403,7 +307,6 @@
                     <p id="adminEmailLabel" class="text-xs text-[#F3D54E] truncate">islamayor.pv@gmail.com</p>
                 </div>
             </div>
-
             <div class="flex items-center gap-2 shrink-0">
                 <button type="button" onclick="closeAdminPanel()" class="px-3.5 py-2 rounded-xl bg-[#F3D54E] text-[#111111] font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-sm active:scale-95">
                     <i data-lucide="monitor-play" class="w-4 h-4"></i>
@@ -415,7 +318,6 @@
             </div>
         </header>
 
-        <!-- BANNER SUPERIOR DE ESTADO EN VIVO DE LA PANTALLA DEL CENTRO -->
         <div id="adminLiveStatusBanner" class="bg-[#111111] text-white px-4 py-2.5 sm:px-6 border-b border-white/15 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div class="flex items-center gap-2 min-w-0 text-xs sm:text-sm">
                 <span id="adminLiveDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
@@ -427,7 +329,6 @@
             </button>
         </div>
 
-        <!-- Pestañas táctiles grandes (4 pestañas principales) -->
         <nav class="bg-white border-b border-gray-200 px-1 sm:px-6 grid grid-cols-4 shrink-0">
             <button type="button" onclick="switchAdminTab('carteles')" id="tabBtn-carteles" class="py-3.5 px-1 text-xs sm:text-sm font-bold border-b-4 border-[#111111] text-[#111111] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
                 <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
@@ -447,16 +348,11 @@
             </button>
         </nav>
 
-        <!-- Contenido desplazable del Panel Admin -->
         <div class="flex-1 overflow-y-auto p-4 sm:p-6">
             <div class="max-w-2xl mx-auto space-y-6 pb-8">
 
-                <!-- =========================================================== -->
-                <!-- PESTAÑA 1: CARTELES Y FOTOS (CARRUSEL SELECTIVO O FIJADO)   -->
-                <!-- =========================================================== -->
+                <!-- PESTAÑA 1: CARTELES -->
                 <div id="tabContent-carteles" class="space-y-6">
-
-                    <!-- Formulario de subida de fotos desde galería móvil -->
                     <form id="uploadPhotosForm" onsubmit="handleUploadPhotos(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-10 h-10 rounded-2xl bg-[#F3D54E] text-[#111111] flex items-center justify-center shrink-0">
@@ -467,7 +363,6 @@
                                 <p class="text-xs text-gray-500">Se optimizan automáticamente (máx. 1280px) para ahorrar espacio</p>
                             </div>
                         </div>
-
                         <label for="photoFileInput" class="block w-full border-2 border-dashed border-gray-300 hover:border-[#111111] rounded-2xl p-5 text-center cursor-pointer transition-colors bg-[#F7F7F5]/60">
                             <input id="photoFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleFilesSelected(event)">
                             <div id="photoPickerEmpty" class="space-y-1.5">
@@ -477,21 +372,16 @@
                             </div>
                             <div id="photoPickerPreviewGrid" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2.5"></div>
                         </label>
-
                         <div>
-                            <label for="photoCaptionInput" class="block text-sm font-bold text-[#111111] mb-1.5">
-                                Título del cartel (opcional)
-                            </label>
+                            <label for="photoCaptionInput" class="block text-sm font-bold text-[#111111] mb-1.5">Título del cartel (opcional)</label>
                             <input id="photoCaptionInput" type="text" maxlength="90" placeholder="Ej: Taller de Certificado Digital · Jueves 11:00 h" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
                         </div>
-
                         <button type="submit" id="submitPhotosBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
                             <i data-lucide="cloud-upload" class="w-5 h-5"></i>
                             <span>Guardar en Biblioteca</span>
                         </button>
                     </form>
 
-                    <!-- Selector de velocidad de rotación del carrusel -->
                     <div class="bg-white p-4 sm:p-5 rounded-3xl shadow-sm border border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h4 class="font-display font-bold text-sm text-[#111111]">Velocidad del carrusel</h4>
@@ -505,7 +395,6 @@
                         </div>
                     </div>
 
-                    <!-- Listado visual de carteles guardados -->
                     <div class="space-y-3">
                         <div class="flex items-center justify-between px-1">
                             <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600">
@@ -517,13 +406,8 @@
                     </div>
                 </div>
 
-
-                <!-- =========================================================== -->
-                <!-- PESTAÑA 2: BIBLIOTECA DE AVISOS RÁPIDOS (PLANTILLAS)         -->
-                <!-- =========================================================== -->
+                <!-- PESTAÑA 2: AVISOS RÁPIDOS -->
                 <div id="tabContent-avisos" class="hidden space-y-6">
-
-                    <!-- Formulario para crear o editar una plantilla de aviso rápido -->
                     <form id="noticeEditorForm" onsubmit="handleSaveNotice(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
                         <div class="flex items-center justify-between">
                             <div class="flex items-center gap-2.5">
@@ -532,26 +416,20 @@
                                 </div>
                                 <div>
                                     <h3 id="noticeFormHeading" class="font-display font-extrabold text-base sm:text-lg text-[#111111]">Nueva Plantilla de Aviso</h3>
-                                    <p class="text-xs text-gray-500">Guárdala una vez y enciéndela o apágala cuando quieras</p>
+                                    <p class="text-xs text-gray-500">En pantalla se muestran siempre los 2 primeros avisos activos</p>
                                 </div>
                             </div>
-                            <button type="button" id="cancelEditNoticeBtn" onclick="resetNoticeForm()" class="hidden text-xs font-bold text-red-600 hover:underline">
-                                Cancelar
-                            </button>
+                            <button type="button" id="cancelEditNoticeBtn" onclick="resetNoticeForm()" class="hidden text-xs font-bold text-red-600 hover:underline">Cancelar</button>
                         </div>
-
                         <input type="hidden" id="editingNoticeId" value="">
-
                         <div>
-                            <label for="noticeTitleInput" class="block text-sm font-bold text-[#111111] mb-1.5">Título corto *</label>
-                            <input id="noticeTitleInput" type="text" required maxlength="55" placeholder="Ej: Pausa para el desayuno" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-bold">
+                            <label for="noticeTitleInput" class="block text-sm font-bold text-[#111111] mb-1.5">Etiqueta / Horario (pastilla negra) *</label>
+                            <input id="noticeTitleInput" type="text" required maxlength="55" placeholder="Ej: MIÉRCOLES DE 9H A 11:30H" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-bold">
                         </div>
-
                         <div>
                             <label for="noticeBodyInput" class="block text-sm font-bold text-[#111111] mb-1.5">Mensaje en pantalla *</label>
                             <textarea id="noticeBodyInput" rows="2" required maxlength="220" placeholder="Ej: Salgo a desayunar, vuelvo en 20 minutos. Disculpen las molestias." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm leading-relaxed"></textarea>
                         </div>
-
                         <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F7F5] border border-gray-200 cursor-pointer select-none">
                             <input id="noticeActiveImmediatelyInput" type="checkbox" checked class="w-5 h-5 accent-[#111111] rounded">
                             <div>
@@ -559,18 +437,14 @@
                                 <span class="block text-xs text-gray-500">Podrás apagarlo con un toque al volver sin borrar la plantilla</span>
                             </div>
                         </label>
-
                         <button type="submit" id="submitNoticeBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
                             <i data-lucide="save" class="w-5 h-5"></i>
                             <span id="submitNoticeBtnText">Guardar Plantilla de Aviso</span>
                         </button>
                     </form>
 
-                    <!-- Sugerencias de plantillas rápidas si aún no tiene ninguna guardada -->
                     <div id="quickPresetsBox" class="bg-white p-5 rounded-3xl border-2 border-dashed border-[#111111]/30 space-y-3">
-                        <p class="font-display font-bold text-xs uppercase tracking-wider text-gray-600">
-                            Añadir plantillas habituales en 1 toque:
-                        </p>
+                        <p class="font-display font-bold text-xs uppercase tracking-wider text-gray-600">Añadir plantillas habituales en 1 toque:</p>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                             <button type="button" onclick="createPresetNotice('Pausa Desayuno', 'Salgo a desayunar, vuelvo en 20 minutos. Disculpen las molestias.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
                                 <span class="block text-xs font-extrabold text-[#111111]">+ Salgo a desayunar</span>
@@ -587,21 +461,14 @@
                         </div>
                     </div>
 
-                    <!-- Lista de plantillas de avisos guardados con interruptor gigante -->
                     <div class="space-y-3">
-                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">
-                            Mis Avisos Guardados
-                        </h4>
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">Mis Avisos Guardados</h4>
                         <div id="adminNoticesList" class="space-y-3"></div>
                     </div>
                 </div>
 
-
-                <!-- =========================================================== -->
-                <!-- PESTAÑA 3: PRESENTACIONES DE CANVA EN VIVO                  -->
-                <!-- =========================================================== -->
+                <!-- PESTAÑA 3: CANVA -->
                 <div id="tabContent-canva" class="hidden space-y-6">
-
                     <form id="canvaAddForm" onsubmit="handleSaveCanva(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-10 h-10 rounded-2xl bg-[#111111] text-[#F3D54E] flex items-center justify-center shrink-0">
@@ -612,48 +479,33 @@
                                 <p class="text-xs text-gray-500">Se emiten en vivo con sus animaciones y cambios automáticos</p>
                             </div>
                         </div>
-
                         <div>
-                            <label for="canvaNameInput" class="block text-sm font-bold text-[#111111] mb-1.5">
-                                Nombre de la presentación *
-                            </label>
+                            <label for="canvaNameInput" class="block text-sm font-bold text-[#111111] mb-1.5">Nombre de la presentación *</label>
                             <input id="canvaNameInput" type="text" required maxlength="65" placeholder="Ej: Servicios y Talleres Punto Vuela" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-semibold">
                         </div>
-
                         <div>
-                            <label for="canvaUrlInput" class="block text-sm font-bold text-[#111111] mb-1.5">
-                                Enlace de Canva (Insertar / Ver) *
-                            </label>
+                            <label for="canvaUrlInput" class="block text-sm font-bold text-[#111111] mb-1.5">Enlace de Canva (Insertar / Ver) *</label>
                             <input id="canvaUrlInput" type="url" required placeholder="https://www.canva.com/design/.../view?embed" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
                         </div>
-
                         <button type="submit" id="saveCanvaBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
                             <i data-lucide="bookmark-plus" class="w-5 h-5"></i>
                             <span>Guardar Presentación Canva</span>
                         </button>
                     </form>
 
-                    <!-- Instrucción breve de cómo sacar el enlace en Canva -->
                     <div class="bg-[#F3D54E]/25 border border-[#111111]/20 rounded-2xl p-4 text-xs text-[#111111] space-y-1">
                         <p class="font-bold">Cómo obtener el enlace limpio en Canva:</p>
-                        <p>En tu diseño de Canva pulsa <strong>Compartir &gt; Más &gt; Insertar</strong> y copia el <em>enlace de inserción inteligente</em> (acabado en <code>/view?embed</code>). Si pegas un enlace normal de vista de Canva, la app le añadirá <code>?embed</code> automáticamente.</p>
+                        <p>En tu diseño de Canva pulsa <strong>Compartir &gt; Más &gt; Insertar</strong> y copia el <em>enlace de inserción inteligente</em> (acabado en <code>/view?embed</code>).</p>
                     </div>
 
-                    <!-- Listado de presentaciones de Canva guardadas -->
                     <div class="space-y-3">
-                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">
-                            Presentaciones Guardadas
-                        </h4>
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">Presentaciones Guardadas</h4>
                         <div id="savedCanvaList" class="space-y-3"></div>
                     </div>
                 </div>
 
-
-                <!-- =========================================================== -->
-                <!-- PESTAÑA 4: CANALES, LISTAS Y VÍDEOS DE YOUTUBE              -->
-                <!-- =========================================================== -->
+                <!-- PESTAÑA 4: YOUTUBE -->
                 <div id="tabContent-youtube" class="hidden space-y-6">
-
                     <form id="saveChannelForm" onsubmit="handleSaveYoutube(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
                         <div class="flex items-center gap-2.5">
                             <div class="w-10 h-10 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0">
@@ -664,32 +516,22 @@
                                 <p class="text-xs text-gray-500">Soporta canal (/channel/UC...), listas (list=...) o vídeos</p>
                             </div>
                         </div>
-
                         <div>
-                            <label for="ytNameInput" class="block text-sm font-bold text-[#111111] mb-1.5">
-                                Nombre en la cartelera *
-                            </label>
+                            <label for="ytNameInput" class="block text-sm font-bold text-[#111111] mb-1.5">Nombre en la cartelera *</label>
                             <input id="ytNameInput" type="text" required maxlength="65" placeholder="Ej: Canal Punto Vuela Isla Mayor" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-semibold">
                         </div>
-
                         <div>
-                            <label for="ytUrlInput" class="block text-sm font-bold text-[#111111] mb-1.5">
-                                Enlace de YouTube *
-                            </label>
+                            <label for="ytUrlInput" class="block text-sm font-bold text-[#111111] mb-1.5">Enlace de YouTube *</label>
                             <input id="ytUrlInput" type="url" required placeholder="https://www.youtube.com/channel/UC... o watch?v=..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
                         </div>
-
                         <button type="submit" id="saveYtBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
                             <i data-lucide="bookmark-plus" class="w-5 h-5"></i>
                             <span>Guardar Canal o Vídeo</span>
                         </button>
                     </form>
 
-                    <!-- Listado de canales y vídeos guardados -->
                     <div class="space-y-3">
-                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">
-                            Canales y Vídeos Guardados
-                        </h4>
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">Canales y Vídeos Guardados</h4>
                         <div id="savedYoutubeList" class="space-y-3"></div>
                     </div>
                 </div>
@@ -697,7 +539,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- NOTIFICACIÓN FLOTANTE (TOAST) -->
     <div id="toastBanner" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#111111] text-white shadow-2xl border border-[#F3D54E] text-sm font-semibold max-w-[92vw]">
@@ -707,16 +548,12 @@
         <span id="toastText" class="truncate">Operación realizada</span>
     </div>
 
-
-    <!-- ======================================================================= -->
-    <!-- LÓGICA PRINCIPAL Y CONEXIÓN FIREBASE v11.0.2                            -->
-    <!-- ======================================================================= -->
+    <!-- LÓGICA PRINCIPAL Y CONEXIÓN FIREBASE v11.0.2 -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
         import { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-        // Configuración de Firebase para Punto Vuela Isla Mayor
         const firebaseConfig = {
             apiKey: "AIzaSyACvX5hJGeLjBxw62NkdSppde1tcClsefA",
             authDomain: "carteleria-pv-islamayor.firebaseapp.com",
@@ -732,13 +569,12 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        // Estado global sincronizado en tiempo real
         let currentUser = null;
-        let allFotos = [];          // Colección 'cartelera_fotos'
-        let allAvisos = [];         // Colección 'cartelera_avisos'
-        let allCanva = [];          // Colección 'cartelera_canva'
-        let allCanales = [];        // Colección 'cartelera_canales'
-        let pinnedState = null;     // Documento 'cartelera_estado/actual'
+        let allFotos = [];
+        let allAvisos = [];
+        let allCanva = [];
+        let allCanales = [];
+        let pinnedState = null;
 
         let carouselSlides = [];
         let currentSlideIdx = 0;
@@ -750,7 +586,6 @@
         let pendingCompressedImages = [];
         let pendingDeleteAction = null;
 
-        // Portada de bienvenida cuando aún no hay carteles marcados como visibles
         const WELCOME_SLIDE = {
             id: "welcome-default",
             imageData: buildWelcomeSvgDataUrl(),
@@ -783,65 +618,268 @@
             }
         }
 
-        // =====================================================================
-        // COLUMNA LATERAL DERECHA DE AVISOS ACTIVOS EN LA PANTALLA PÚBLICA
-        // =====================================================================
-        function renderActiveNoticesBanner() {
-            const sidebar = document.getElementById("activeNoticesSidebar");
-            const mediaCol = document.getElementById("mediaMainColumn");
-            const content = document.getElementById("activeNoticesSidebarContent");
-            const countPill = document.getElementById("activeNoticesCountPill");
-
-            const activeOnes = allAvisos.filter(a => a.activo === true);
-
-            if (activeOnes.length === 0) {
-                sidebar.classList.add("hidden");
-                sidebar.classList.remove("flex");
-                mediaCol.classList.remove("lg:w-[72%]");
-                content.innerHTML = "";
-                return;
+        function updateClock() {
+            const now = new Date();
+            const timeEl = document.getElementById("clockTime");
+            const dateEl = document.getElementById("clockDate");
+            if (timeEl) {
+                timeEl.textContent = now.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" });
             }
+            if (dateEl) {
+                dateEl.textContent = now.toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+            }
+        }
 
-            sidebar.classList.remove("hidden");
-            sidebar.classList.add("flex");
-            mediaCol.classList.add("lg:w-[72%]");
-            countPill.textContent = String(activeOnes.length);
-
-            content.innerHTML = activeOnes.map((aviso) => `
-                <article class="bg-white border-2 border-[#111111] rounded-2xl p-4 shadow-sm relative overflow-hidden">
-                    <div class="absolute top-0 left-0 w-1.5 h-full bg-[#F3D54E]"></div>
-                    <div class="pl-2 space-y-1.5">
-                        <div class="flex items-center gap-2">
-                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#111111] text-[#F3D54E] font-display font-black text-[11px] uppercase tracking-wider">
-                                <i data-lucide="clock" class="w-3 h-3"></i>
-                                ${escapeHtml(aviso.titulo || "Aviso")}
-                            </span>
-                        </div>
-                        <p class="font-display font-bold text-base sm:text-lg text-[#111111] leading-snug break-words">
-                            ${escapeHtml(aviso.mensaje || "")}
-                        </p>
-                    </div>
-                </article>
-            `).join("");
-
-            refreshLucideIcons();
+        function setSyncBadge(state, label) {
+            const dot = document.getElementById("syncStatusDot");
+            const text = document.getElementById("syncStatusText");
+            if (!dot || !text) return;
+            text.textContent = label;
+            if (state === "live") {
+                dot.className = "w-2 h-2 rounded-full bg-emerald-400";
+            } else if (state === "error") {
+                dot.className = "w-2 h-2 rounded-full bg-red-500";
+            } else {
+                dot.className = "w-2 h-2 rounded-full bg-[#F3D54E] animate-pulse";
+            }
         }
 
         // =====================================================================
-        // ACTUALIZACIÓN GLOBAL DE TODAS LAS VISTAS DEL PANEL ADMIN
+        // RENDERIZADO DE LA PANTALLA PRINCIPAL (IZQUIERDA SIEMPRE MISMO TAMAÑO)
+        // =====================================================================
+        function updateDisplayStage(forceRebuild = false) {
+            const stage = document.getElementById("slideStage");
+            const captionText = document.getElementById("slideCaptionText");
+            const counterBadge = document.getElementById("slideCounterBadge");
+            const dotsContainer = document.getElementById("slideDotsContainer");
+            const pinnedBanner = document.getElementById("pinnedModeBanner");
+            const pinnedLabel = document.getElementById("pinnedModeLabel");
+            const progressBar = document.getElementById("slideProgressBar");
+            const nextBtn = document.getElementById("nextSlideBtn");
+            const fitBtn = document.getElementById("imageFitToggleBtn");
+
+            if (pinnedState && pinnedState.activo === true) {
+                clearInterval(rotationTimer);
+                rotationTimer = null;
+                progressBar.classList.remove("progress-running");
+                progressBar.style.width = "100%";
+                nextBtn.classList.add("hidden");
+                dotsContainer.innerHTML = "";
+                pinnedBanner.classList.remove("hidden");
+
+                if (pinnedState.tipo === "youtube" && pinnedState.embedUrl) {
+                    const sig = `yt|${pinnedState.refId}|${pinnedState.embedUrl}|${audioEnabled}`;
+                    pinnedLabel.textContent = "YouTube en Vivo";
+                    captionText.textContent = pinnedState.titulo || "Canal YouTube";
+                    counterBadge.textContent = "EN VIVO";
+                    fitBtn.classList.add("hidden");
+
+                    if (forceRebuild || activeRenderedSignature !== sig) {
+                        const sep = pinnedState.embedUrl.includes("?") ? "&" : "?";
+                        const muteParam = audioEnabled ? "0" : "1";
+                        const finalUrl = `${pinnedState.embedUrl}${sep}autoplay=1&mute=${muteParam}&rel=0&modestbranding=1`;
+                        stage.innerHTML = `<iframe src="${finalUrl}" class="w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+                        activeRenderedSignature = sig;
+                    }
+                    return;
+                }
+
+                if (pinnedState.tipo === "canva" && pinnedState.embedUrl) {
+                    const sig = `canva|${pinnedState.refId}|${pinnedState.embedUrl}`;
+                    pinnedLabel.textContent = "Presentación Canva";
+                    captionText.textContent = pinnedState.titulo || "Presentación Canva";
+                    counterBadge.textContent = "EN VIVO";
+                    fitBtn.classList.add("hidden");
+
+                    if (forceRebuild || activeRenderedSignature !== sig) {
+                        stage.innerHTML = `<iframe src="${escapeHtml(pinnedState.embedUrl)}" class="w-full h-full border-0 bg-white" allowfullscreen allow="fullscreen"></iframe>`;
+                        activeRenderedSignature = sig;
+                    }
+                    return;
+                }
+
+                if (pinnedState.tipo === "foto_fija") {
+                    const foto = allFotos.find(f => f.id === pinnedState.refId);
+                    if (foto) {
+                        const imgSrc = foto.imageData || foto.url || "";
+                        const sig = `foto_fija|${foto.id}|${imageFitMode}`;
+                        pinnedLabel.textContent = "Cartel Fijado";
+                        captionText.textContent = foto.titulo || pinnedState.titulo || "Cartel Punto Vuela Isla Mayor";
+                        counterBadge.textContent = "FIJO";
+                        fitBtn.classList.remove("hidden");
+
+                        if (forceRebuild || activeRenderedSignature !== sig) {
+                            const fitClass = imageFitMode === "cover" ? "object-cover" : "object-contain";
+                            stage.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(foto.titulo || "")}" class="w-full h-full ${fitClass} slide-animate select-none">`;
+                            activeRenderedSignature = sig;
+                        }
+                        return;
+                    }
+                }
+            }
+
+            pinnedBanner.classList.add("hidden");
+            fitBtn.classList.remove("hidden");
+            nextBtn.classList.remove("hidden");
+
+            const visibles = allFotos.filter(f => f.visible === true);
+            carouselSlides = visibles.length > 0 ? visibles : [WELCOME_SLIDE];
+
+            if (currentSlideIdx >= carouselSlides.length) currentSlideIdx = 0;
+            const slide = carouselSlides[currentSlideIdx];
+            const imgSrc = slide.imageData || slide.url || "";
+            const sig = `carousel|${slide.id}|${imageFitMode}`;
+
+            captionText.textContent = slide.titulo || "Punto Vuela Isla Mayor";
+            counterBadge.textContent = `${currentSlideIdx + 1} / ${carouselSlides.length}`;
+
+            if (carouselSlides.length > 1) {
+                dotsContainer.innerHTML = carouselSlides.map((s, idx) => `
+                    <span class="h-2 rounded-full transition-all ${idx === currentSlideIdx ? "w-5 bg-[#F3D54E]" : "w-2 bg-white/30"}"></span>
+                `).join("");
+            } else {
+                dotsContainer.innerHTML = "";
+            }
+
+            if (forceRebuild || activeRenderedSignature !== sig) {
+                const fitClass = imageFitMode === "cover" ? "object-cover" : "object-contain";
+                stage.innerHTML = `<img src="${imgSrc}" alt="${escapeHtml(slide.titulo || "")}" class="w-full h-full ${fitClass} slide-animate select-none">`;
+                activeRenderedSignature = sig;
+            }
+
+            restartCarouselTimer();
+        }
+
+        function restartCarouselTimer() {
+            const progressBar = document.getElementById("slideProgressBar");
+            if (rotationTimer) {
+                clearInterval(rotationTimer);
+                rotationTimer = null;
+            }
+            if (!progressBar) return;
+
+            progressBar.classList.remove("progress-running");
+            void progressBar.offsetWidth;
+
+            if (pinnedState && pinnedState.activo === true) return;
+            if (carouselSlides.length <= 1) {
+                progressBar.style.width = "100%";
+                return;
+            }
+
+            progressBar.style.animationDuration = `${rotationSeconds}s`;
+            progressBar.classList.add("progress-running");
+
+            rotationTimer = setInterval(() => {
+                window.showNextCarouselSlide();
+            }, rotationSeconds * 1000);
+        }
+
+        window.showNextCarouselSlide = function () {
+            if (carouselSlides.length <= 1) return;
+            currentSlideIdx = (currentSlideIdx + 1) % carouselSlides.length;
+            updateDisplayStage(true);
+        };
+
+        window.toggleImageFitMode = function () {
+            imageFitMode = imageFitMode === "contain" ? "cover" : "contain";
+            localStorage.setItem("pv_islamayor_fit", imageFitMode);
+            showToast(imageFitMode === "cover" ? "Ajuste: Rellenar pantalla" : "Ajuste: Imagen completa");
+            updateDisplayStage(true);
+        };
+
+        window.toggleDisplayAudio = function () {
+            audioEnabled = !audioEnabled;
+            const iconWrap = document.getElementById("soundToggleIconWrap");
+            const label = document.getElementById("soundToggleLabel");
+            iconWrap.innerHTML = audioEnabled
+                ? `<i data-lucide="volume-2" class="w-5 h-5"></i>`
+                : `<i data-lucide="volume-x" class="w-5 h-5"></i>`;
+            if (label) label.textContent = audioEnabled ? "Sonido Activo" : "Activar Sonido";
+            refreshLucideIcons();
+            showToast(audioEnabled ? "Sonido activado para YouTube" : "Sonido silenciado");
+            if (pinnedState && pinnedState.activo === true && pinnedState.tipo === "youtube") {
+                updateDisplayStage(true);
+            }
+        };
+
+        // =====================================================================
+        // COLUMNA DERECHA SIEMPRE VISIBLE (2 AVISOS: 1º AMARILLO, 2º BLANCO)
+        // =====================================================================
+        function renderActiveNoticesBanner() {
+            const content = document.getElementById("activeNoticesSidebarContent");
+            if (!content) return;
+
+            const activeOnes = allAvisos.filter(a => a.activo === true).slice(0, 2);
+
+            if (activeOnes.length === 0) {
+                content.innerHTML = `
+                    <article class="flex-1 bg-[#F3D54E] border-2 border-[#111111] rounded-2xl p-5 shadow-sm flex flex-col justify-center">
+                        <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
+                            Punto Vuela Isla Mayor
+                        </span>
+                        <h3 class="font-display font-black text-xl text-[#111111] uppercase leading-tight mb-2">
+                            Centro Abierto
+                        </h3>
+                        <p class="text-sm font-medium text-[#111111]/90 leading-relaxed">
+                            Activa cualquier aviso desde el panel Admin en tu móvil para mostrarlo aquí.
+                        </p>
+                    </article>
+                    <article class="flex-1 bg-white border border-gray-300 rounded-2xl p-5 shadow-sm flex flex-col justify-center">
+                        <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
+                            Información
+                        </span>
+                        <p class="text-sm font-medium text-gray-600 leading-relaxed">
+                            Espacio reservado para tu segundo aviso destacado.
+                        </p>
+                    </article>
+                `;
+                return;
+            }
+
+            content.innerHTML = [0, 1].map((idx) => {
+                const aviso = activeOnes[idx];
+                const isFirst = idx === 0;
+                const cardClass = isFirst
+                    ? "flex-1 bg-[#F3D54E] border-2 border-[#111111] rounded-2xl p-5 shadow-sm flex flex-col justify-center"
+                    : "flex-1 bg-white border border-gray-300 rounded-2xl p-5 shadow-sm flex flex-col justify-center";
+
+                if (!aviso) {
+                    return `
+                        <article class="${cardClass}">
+                            <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
+                                Punto Vuela Isla Mayor
+                            </span>
+                            <p class="text-sm font-medium text-gray-500 leading-relaxed">
+                                Puedes activar un segundo aviso desde el panel Admin.
+                            </p>
+                        </article>
+                    `;
+                }
+
+                return `
+                    <article class="${cardClass}">
+                        <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
+                            ${escapeHtml(aviso.titulo || "Aviso")}
+                        </span>
+                        <p class="font-display font-extrabold text-lg sm:text-xl text-[#111111] leading-snug break-words">
+                            ${escapeHtml(aviso.mensaje || "")}
+                        </p>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        // =====================================================================
+        // PANEL DE ADMINISTRACIÓN
         // =====================================================================
         function updateAdminAllViews() {
-            // Actualizar banner superior de estado en vivo del admin
             const statusText = document.getElementById("adminLiveStatusText");
             const statusDot = document.getElementById("adminLiveDot");
             const stopBtn = document.getElementById("adminStopPinnedBtn");
 
             if (pinnedState && pinnedState.activo === true) {
-                const tipoLabel = pinnedState.tipo === "canva"
-                    ? "Canva"
-                    : pinnedState.tipo === "youtube"
-                        ? "YouTube"
-                        : "Cartel";
+                const tipoLabel = pinnedState.tipo === "canva" ? "Canva" : pinnedState.tipo === "youtube" ? "YouTube" : "Cartel";
                 statusText.textContent = `Fijado (${tipoLabel}): ${pinnedState.titulo || "En antena"}`;
                 statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#F3D54E] animate-pulse shrink-0";
                 stopBtn.classList.remove("hidden");
@@ -876,9 +914,7 @@
             }
         };
 
-        // =====================================================================
-        // PESTAÑA 1: CARTELES (SUBIDA CANVAS + INTERRUPTOR CARRUSEL + FIJAR)
-        // =====================================================================
+        // --- CARTELES ---
         window.handleFilesSelected = async function (event) {
             const files = Array.from(event.target.files || []);
             if (files.length === 0) return;
@@ -925,7 +961,6 @@
                     img.onload = () => {
                         let width = img.width;
                         let height = img.height;
-
                         if (width > maxSide || height > maxSide) {
                             if (width >= height) {
                                 height = Math.round((height * maxSide) / width);
@@ -935,21 +970,17 @@
                                 height = maxSide;
                             }
                         }
-
                         const canvas = document.createElement("canvas");
                         canvas.width = width;
                         canvas.height = height;
-                        const ctx = canvas.getContext("2d");
-                        ctx.drawImage(img, 0, 0, width, height);
+                        canvas.getContext("2d").drawImage(img, 0, 0, width, height);
 
                         let quality = initialQuality;
                         let dataUrl = canvas.toDataURL("image/jpeg", quality);
-
                         while (dataUrl.length > 380000 && quality > 0.42) {
                             quality -= 0.08;
                             dataUrl = canvas.toDataURL("image/jpeg", quality);
                         }
-
                         resolve(dataUrl);
                     };
                     img.src = e.target.result;
@@ -964,10 +995,8 @@
                 showToast("Selecciona primero al menos una imagen", true);
                 return;
             }
-
             const btn = document.getElementById("submitPhotosBtn");
             const titulo = document.getElementById("photoCaptionInput").value.trim();
-
             btn.disabled = true;
             btn.innerHTML = `<span>Guardando (${pendingCompressedImages.length})...</span>`;
 
@@ -981,12 +1010,10 @@
                         createdAt: serverTimestamp()
                     });
                 }
-
                 document.getElementById("uploadPhotosForm").reset();
                 pendingCompressedImages = [];
                 document.getElementById("photoPickerPreviewGrid").classList.add("hidden");
                 document.getElementById("photoPickerEmpty").classList.remove("hidden");
-
                 showToast("¡Carteles añadidos al carrusel!");
             } catch (error) {
                 console.error("Error subiendo fotos:", error);
@@ -1000,9 +1027,7 @@
 
         window.toggleFotoVisible = async function (fotoId, currentVisible) {
             try {
-                await updateDoc(doc(db, "cartelera_fotos", fotoId), {
-                    visible: !currentVisible
-                });
+                await updateDoc(doc(db, "cartelera_fotos", fotoId), { visible: !currentVisible });
                 showToast(!currentVisible ? "Incluido en el carrusel" : "Ocultado del carrusel");
             } catch (error) {
                 console.error("Error cambiando visibilidad:", error);
@@ -1016,10 +1041,8 @@
                 await window.stopPinnedBroadcast();
                 return;
             }
-
             const foto = allFotos.find(f => f.id === fotoId);
             if (!foto) return;
-
             try {
                 await setDoc(doc(db, "cartelera_estado", "actual"), {
                     activo: true,
@@ -1037,29 +1060,23 @@
         };
 
         window.requestDeleteFoto = function (fotoId) {
-            openConfirmDeleteModal(
-                "¿Seguro que quieres borrar este cartel definitivamente de la biblioteca?",
-                async () => {
-                    if (pinnedState && pinnedState.tipo === "foto_fija" && pinnedState.refId === fotoId) {
-                        await window.stopPinnedBroadcast();
-                    }
-                    await deleteDoc(doc(db, "cartelera_fotos", fotoId));
-                    showToast("Cartel eliminado");
+            openConfirmDeleteModal("¿Seguro que quieres borrar este cartel definitivamente?", async () => {
+                if (pinnedState && pinnedState.tipo === "foto_fija" && pinnedState.refId === fotoId) {
+                    await window.stopPinnedBroadcast();
                 }
-            );
+                await deleteDoc(doc(db, "cartelera_fotos", fotoId));
+                showToast("Cartel eliminado");
+            });
         };
 
         function renderAdminFotosList() {
             document.getElementById("fotosCountBadge").textContent = allFotos.length;
             const visiblesCount = allFotos.filter(f => f.visible === true).length;
             document.getElementById("visibleCarouselCountText").textContent = `${visiblesCount} de ${allFotos.length} en carrusel`;
-
             const list = document.getElementById("adminFotosList");
+
             if (allFotos.length === 0) {
-                list.innerHTML = `
-                    <div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">
-                        Aún no has subido carteles. Sube 3 o 4 imágenes arriba y activa su interruptor para formar un carrusel.
-                    </div>`;
+                list.innerHTML = `<div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">Aún no has subido carteles.</div>`;
                 return;
             }
 
@@ -1067,85 +1084,57 @@
                 const isVisible = foto.visible === true;
                 const isPinned = pinnedState && pinnedState.activo === true && pinnedState.tipo === "foto_fija" && pinnedState.refId === foto.id;
                 const imgSrc = foto.imageData || foto.url || "";
-
                 return `
                     <div class="bg-white p-3.5 rounded-2xl shadow-sm border-2 ${isPinned ? "border-[#111111] bg-[#F3D54E]/15" : isVisible ? "border-emerald-500/50" : "border-gray-200 opacity-75"} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="flex items-center gap-3 min-w-0">
                             <img src="${imgSrc}" alt="" class="w-16 h-14 rounded-xl object-cover bg-[#111111] shrink-0 border border-gray-200">
                             <div class="min-w-0">
                                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                                    ${isPinned ? `
-                                        <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#F3D54E] text-[#111111] border border-[#111111]">
-                                            Fijado único
-                                        </span>
-                                    ` : ""}
-                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${isVisible ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-700"}">
-                                        ${isVisible ? "En carrusel" : "Oculto"}
-                                    </span>
+                                    ${isPinned ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#F3D54E] text-[#111111] border border-[#111111]">Fijado único</span>` : ""}
+                                    <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded ${isVisible ? "bg-emerald-100 text-emerald-800" : "bg-gray-200 text-gray-700"}">${isVisible ? "En carrusel" : "Oculto"}</span>
                                 </div>
-                                <p class="text-sm font-bold text-[#111111] truncate">
-                                    ${escapeHtml(foto.titulo || "Cartel sin título")}
-                                </p>
+                                <p class="text-sm font-bold text-[#111111] truncate">${escapeHtml(foto.titulo || "Cartel sin título")}</p>
                             </div>
                         </div>
-
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <!-- 1. Interruptor En carrusel / Oculto -->
                             <button type="button" onclick="toggleFotoVisible('${foto.id}', ${isVisible})" class="flex-1 sm:flex-initial py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border ${isVisible ? "bg-emerald-50 text-emerald-800 border-emerald-300" : "bg-gray-100 text-gray-600 border-gray-300"}">
                                 <i data-lucide="${isVisible ? "eye" : "eye-off"}" class="w-4 h-4"></i>
                                 <span>${isVisible ? "En carrusel" : "Oculto"}</span>
                             </button>
-
-                            <!-- 2. Chincheta Fijar en pantalla -->
                             <button type="button" onclick="togglePinFoto('${foto.id}')" class="flex-1 sm:flex-initial py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 border ${isPinned ? "bg-[#111111] text-[#F3D54E] border-[#111111]" : "bg-[#F3D54E]/35 hover:bg-[#F3D54E] text-[#111111] border-[#111111]/30"}">
                                 <i data-lucide="pin" class="w-4 h-4"></i>
                                 <span>${isPinned ? "Quitar fijado" : "Fijar"}</span>
                             </button>
-
-                            <!-- 3. Eliminar -->
                             <button type="button" onclick="requestDeleteFoto('${foto.id}')" title="Eliminar cartel" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join("");
-
             refreshLucideIcons();
         }
 
-        // =====================================================================
-        // PESTAÑA 2: BIBLIOTECA DE AVISOS RÁPIDOS ('cartelera_avisos')
-        // =====================================================================
+        // --- AVISOS ---
         window.handleSaveNotice = async function (event) {
             event.preventDefault();
             const editingId = document.getElementById("editingNoticeId").value;
             const titulo = document.getElementById("noticeTitleInput").value.trim();
             const mensaje = document.getElementById("noticeBodyInput").value.trim();
             const activo = document.getElementById("noticeActiveImmediatelyInput").checked;
-
             if (!titulo || !mensaje) return;
-
             const btn = document.getElementById("submitNoticeBtn");
             btn.disabled = true;
-
             try {
                 if (editingId) {
-                    await updateDoc(doc(db, "cartelera_avisos", editingId), {
-                        titulo,
-                        mensaje,
-                        activo
-                    });
+                    await updateDoc(doc(db, "cartelera_avisos", editingId), { titulo, mensaje, activo });
                     showToast("Plantilla de aviso actualizada");
                 } else {
                     await addDoc(collection(db, "cartelera_avisos"), {
-                        titulo,
-                        mensaje,
-                        activo,
+                        titulo, mensaje, activo,
                         createdAtMillis: Date.now(),
                         createdAt: serverTimestamp()
                     });
-                    showToast(activo ? "¡Aviso guardado y activado en pantalla!" : "Plantilla guardada en tu biblioteca");
+                    showToast(activo ? "¡Aviso guardado y activado en pantalla!" : "Plantilla guardada");
                 }
                 resetNoticeForm();
             } catch (error) {
@@ -1159,44 +1148,37 @@
         window.createPresetNotice = async function (titulo, mensaje) {
             try {
                 await addDoc(collection(db, "cartelera_avisos"), {
-                    titulo,
-                    mensaje,
-                    activo: false,
+                    titulo, mensaje, activo: false,
                     createdAtMillis: Date.now(),
                     createdAt: serverTimestamp()
                 });
-                showToast(`Plantilla "${titulo}" añadida (puedes encenderla cuando quieras)`);
+                showToast(`Plantilla "${titulo}" añadida`);
             } catch (error) {
-                console.error("Error creando plantilla rápida:", error);
+                console.error("Error creando plantilla:", error);
                 showToast("Error al crear plantilla", true);
             }
         };
 
         window.toggleNoticeActive = async function (noticeId, currentActive) {
             try {
-                await updateDoc(doc(db, "cartelera_avisos", noticeId), {
-                    activo: !currentActive
-                });
-                showToast(!currentActive ? "¡Aviso ENCENDIDO en pantalla!" : "Aviso apagado de pantalla");
+                await updateDoc(doc(db, "cartelera_avisos", noticeId), { activo: !currentActive });
+                showToast(!currentActive ? "¡Aviso ENCENDIDO en pantalla!" : "Aviso apagado");
             } catch (error) {
-                console.error("Error cambiando estado de aviso:", error);
-                showToast("No se pudo cambiar el estado del aviso", true);
+                console.error("Error cambiando aviso:", error);
+                showToast("No se pudo cambiar el estado", true);
             }
         };
 
         window.editNotice = function (id) {
             const target = allAvisos.find(a => a.id === id);
             if (!target) return;
-
             document.getElementById("editingNoticeId").value = target.id;
             document.getElementById("noticeTitleInput").value = target.titulo || "";
             document.getElementById("noticeBodyInput").value = target.mensaje || "";
             document.getElementById("noticeActiveImmediatelyInput").checked = target.activo === true;
-
             document.getElementById("noticeFormHeading").textContent = "Editar Plantilla de Aviso";
             document.getElementById("submitNoticeBtnText").textContent = "Guardar Cambios";
             document.getElementById("cancelEditNoticeBtn").classList.remove("hidden");
-
             document.getElementById("noticeEditorForm").scrollIntoView({ behavior: "smooth" });
         };
 
@@ -1210,82 +1192,51 @@
         };
 
         window.requestDeleteNotice = function (id) {
-            openConfirmDeleteModal(
-                "¿Eliminar esta plantilla de aviso de tu biblioteca?",
-                async () => {
-                    await deleteDoc(doc(db, "cartelera_avisos", id));
-                    if (document.getElementById("editingNoticeId").value === id) {
-                        resetNoticeForm();
-                    }
-                    showToast("Plantilla eliminada");
-                }
-            );
+            openConfirmDeleteModal("¿Eliminar esta plantilla de aviso?", async () => {
+                await deleteDoc(doc(db, "cartelera_avisos", id));
+                if (document.getElementById("editingNoticeId").value === id) resetNoticeForm();
+                showToast("Plantilla eliminada");
+            });
         };
 
         function renderAdminNoticesList() {
             document.getElementById("avisosCountBadge").textContent = allAvisos.length;
             const list = document.getElementById("adminNoticesList");
-
             if (allAvisos.length === 0) {
-                list.innerHTML = `
-                    <div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">
-                        Aún no tienes avisos guardados. Usa los botones de arriba para añadir tus avisos habituales (como salir a desayunar).
-                    </div>`;
+                list.innerHTML = `<div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">Aún no tienes avisos guardados.</div>`;
                 return;
             }
-
             list.innerHTML = allAvisos.map((aviso) => {
                 const isOn = aviso.activo === true;
                 return `
                     <div class="bg-white p-4 rounded-2xl shadow-sm border-2 ${isOn ? "border-[#111111] bg-[#F3D54E]/20" : "border-gray-200"} space-y-3">
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0">
-                                <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded mb-1 ${isOn ? "bg-[#111111] text-[#F3D54E]" : "bg-gray-200 text-gray-600"}">
-                                    ${isOn ? "Visible en pantalla ahora" : "Guardado (apagado)"}
-                                </span>
+                                <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded mb-1 ${isOn ? "bg-[#111111] text-[#F3D54E]" : "bg-gray-200 text-gray-600"}">${isOn ? "Visible en pantalla ahora" : "Guardado (apagado)"}</span>
                                 <h5 class="font-display font-extrabold text-base text-[#111111]">${escapeHtml(aviso.titulo || "Aviso")}</h5>
                                 <p class="text-xs sm:text-sm text-gray-700 mt-0.5">${escapeHtml(aviso.mensaje || "")}</p>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
-                                <button type="button" onclick="editNotice('${aviso.id}')" title="Editar texto" class="p-2 rounded-xl bg-gray-100 hover:bg-[#F3D54E] text-[#111111]">
-                                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                                </button>
-                                <button type="button" onclick="requestDeleteNotice('${aviso.id}')" title="Borrar plantilla" class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
+                                <button type="button" onclick="editNotice('${aviso.id}')" class="p-2 rounded-xl bg-gray-100 hover:bg-[#F3D54E] text-[#111111]"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                                <button type="button" onclick="requestDeleteNotice('${aviso.id}')" class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                             </div>
                         </div>
-
-                        <!-- Interruptor gigante de un toque para encender/apagar el aviso -->
                         <button type="button" onclick="toggleNoticeActive('${aviso.id}', ${isOn})" class="w-full py-3 px-4 rounded-xl font-display font-extrabold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-[0.99] shadow-sm ${isOn ? "bg-red-600 hover:bg-red-700 text-white" : "bg-[#111111] hover:bg-black text-[#F3D54E]"}">
                             <i data-lucide="${isOn ? "eye-off" : "eye"}" class="w-4 h-4"></i>
                             <span>${isOn ? "Ocultar de la pantalla" : "Mostrar en pantalla ahora"}</span>
                         </button>
-                    </div>
-                `;
+                    </div>`;
             }).join("");
-
             refreshLucideIcons();
         }
 
-        // =====================================================================
-        // PESTAÑA 3: PRESENTACIONES DE CANVA EN VIVO ('cartelera_canva')
-        // =====================================================================
+        // --- CANVA ---
         function normalizeCanvaEmbedUrl(rawUrl) {
             try {
                 const url = new URL(rawUrl.trim());
                 if (!url.hostname.includes("canva.com")) return null;
-
-                // Si termina en /edit, lo convertimos a /view
-                if (url.pathname.endsWith("/edit")) {
-                    url.pathname = url.pathname.replace(/\/edit$/, "/view");
-                }
-
-                // Añadimos el parámetro embed si no lo tiene
-                if (!url.searchParams.has("embed")) {
-                    url.searchParams.set("embed", "");
-                }
-
+                if (url.pathname.endsWith("/edit")) url.pathname = url.pathname.replace(/\/edit$/, "/view");
+                if (!url.searchParams.has("embed")) url.searchParams.set("embed", "");
                 return url.toString().replace("embed=", "embed");
             } catch (e) {
                 return null;
@@ -1297,20 +1248,15 @@
             const nombre = document.getElementById("canvaNameInput").value.trim();
             const rawUrl = document.getElementById("canvaUrlInput").value.trim();
             const embedUrl = normalizeCanvaEmbedUrl(rawUrl);
-
             if (!embedUrl) {
-                showToast("Introduce una URL válida de Canva (ej: https://www.canva.com/design/.../view?embed)", true);
+                showToast("Introduce una URL válida de Canva", true);
                 return;
             }
-
             const btn = document.getElementById("saveCanvaBtn");
             btn.disabled = true;
-
             try {
                 await addDoc(collection(db, "cartelera_canva"), {
-                    nombre,
-                    urlOriginal: rawUrl,
-                    embedUrl,
+                    nombre, urlOriginal: rawUrl, embedUrl,
                     createdAtMillis: Date.now(),
                     createdAt: serverTimestamp()
                 });
@@ -1318,7 +1264,7 @@
                 showToast(`Presentación "${nombre}" guardada`);
             } catch (error) {
                 console.error("Error guardando Canva:", error);
-                showToast("Error al guardar la presentación de Canva", true);
+                showToast("Error al guardar Canva", true);
             } finally {
                 btn.disabled = false;
             }
@@ -1327,15 +1273,9 @@
         window.emitCanvaNow = async function (canvaId) {
             const item = allCanva.find(c => c.id === canvaId);
             if (!item) return;
-
             try {
                 await setDoc(doc(db, "cartelera_estado", "actual"), {
-                    activo: true,
-                    tipo: "canva",
-                    refId: item.id,
-                    titulo: item.nombre,
-                    embedUrl: item.embedUrl,
-                    updatedAt: serverTimestamp()
+                    activo: true, tipo: "canva", refId: item.id, titulo: item.nombre, embedUrl: item.embedUrl, updatedAt: serverTimestamp()
                 });
                 showToast(`¡Emitiendo "${item.nombre}" en directo!`);
             } catch (error) {
@@ -1345,30 +1285,20 @@
         };
 
         window.requestDeleteCanva = function (canvaId) {
-            openConfirmDeleteModal(
-                "¿Eliminar esta presentación de Canva de tus guardados?",
-                async () => {
-                    if (pinnedState && pinnedState.tipo === "canva" && pinnedState.refId === canvaId) {
-                        await window.stopPinnedBroadcast();
-                    }
-                    await deleteDoc(doc(db, "cartelera_canva", canvaId));
-                    showToast("Presentación eliminada");
-                }
-            );
+            openConfirmDeleteModal("¿Eliminar esta presentación de Canva?", async () => {
+                if (pinnedState && pinnedState.tipo === "canva" && pinnedState.refId === canvaId) await window.stopPinnedBroadcast();
+                await deleteDoc(doc(db, "cartelera_canva", canvaId));
+                showToast("Presentación eliminada");
+            });
         };
 
         function renderSavedCanvaList() {
             document.getElementById("canvaCountBadge").textContent = allCanva.length;
             const container = document.getElementById("savedCanvaList");
-
             if (allCanva.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">
-                        No tienes presentaciones de Canva guardadas todavía. Pega arriba el enlace de tu diseño para emitirlo en vivo.
-                    </div>`;
+                container.innerHTML = `<div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">No tienes presentaciones de Canva guardadas.</div>`;
                 return;
             }
-
             container.innerHTML = allCanva.map((item) => {
                 const isLive = pinnedState && pinnedState.activo === true && pinnedState.tipo === "canva" && pinnedState.refId === item.id;
                 return `
@@ -1380,75 +1310,48 @@
                             </div>
                             <p class="text-[11px] text-gray-500 truncate mt-0.5">${escapeHtml(item.embedUrl)}</p>
                         </div>
-
                         <div class="flex items-center gap-2 shrink-0">
-                            ${isLive ? `
-                                <button type="button" onclick="stopPinnedBroadcast()" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm">
-                                    <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
-                                    <span>Detener</span>
-                                </button>
-                            ` : `
-                                <button type="button" onclick="emitCanvaNow('${item.id}')" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] border border-[#111111] font-display font-extrabold text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm">
-                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-                                    <span>Emitir Ahora</span>
-                                </button>
-                            `}
-                            <button type="button" onclick="requestDeleteCanva('${item.id}')" title="Eliminar" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            ${isLive
+                                ? `<button type="button" onclick="stopPinnedBroadcast()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-xs uppercase flex items-center gap-1.5"><i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i><span>Detener</span></button>`
+                                : `<button type="button" onclick="emitCanvaNow('${item.id}')" class="py-2.5 px-4 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] border border-[#111111] font-display font-extrabold text-xs uppercase flex items-center gap-1.5"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i><span>Emitir Ahora</span></button>`}
+                            <button type="button" onclick="requestDeleteCanva('${item.id}')" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join("");
-
             refreshLucideIcons();
         }
 
-        // =====================================================================
-        // PESTAÑA 4: CANALES, LISTAS Y VÍDEOS DE YOUTUBE ('cartelera_canales')
-        // =====================================================================
+        // --- YOUTUBE ---
         function parseYouTubeUrl(rawUrl) {
             try {
                 const url = new URL(rawUrl.trim());
                 const host = url.hostname.replace(/^www\./, "").replace(/^m\./, "");
                 const listId = url.searchParams.get("list");
                 let videoId = "";
-
                 if (host === "youtu.be") {
                     videoId = url.pathname.slice(1).split("/")[0];
                 } else if (host.includes("youtube.com")) {
-                    if (url.pathname === "/watch") {
-                        videoId = url.searchParams.get("v") || "";
-                    } else if (url.pathname.startsWith("/shorts/")) {
-                        videoId = url.pathname.split("/shorts/")[1].split("/")[0];
-                    } else if (url.pathname.startsWith("/live/")) {
-                        videoId = url.pathname.split("/live/")[1].split("/")[0];
-                    } else if (url.pathname.startsWith("/embed/")) {
-                        videoId = url.pathname.split("/embed/")[1].split("/")[0];
-                    } else if (url.pathname.startsWith("/channel/")) {
+                    if (url.pathname === "/watch") videoId = url.searchParams.get("v") || "";
+                    else if (url.pathname.startsWith("/shorts/")) videoId = url.pathname.split("/shorts/")[1].split("/")[0];
+                    else if (url.pathname.startsWith("/live/")) videoId = url.pathname.split("/live/")[1].split("/")[0];
+                    else if (url.pathname.startsWith("/embed/")) videoId = url.pathname.split("/embed/")[1].split("/")[0];
+                    else if (url.pathname.startsWith("/channel/")) {
                         const channelId = url.pathname.split("/channel/")[1].split("/")[0];
                         if (channelId && channelId.startsWith("UC") && channelId.length > 4) {
-                            const uploadsListId = "UU" + channelId.slice(2);
-                            return {
-                                embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(uploadsListId)}&loop=1`
-                            };
+                            return { embedUrl: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent("UU" + channelId.slice(2))}&loop=1` };
                         }
                     }
                 }
-
                 if (listId) {
-                    const embedUrl = videoId
-                        ? `https://www.youtube.com/embed/${videoId}?list=${encodeURIComponent(listId)}&loop=1`
-                        : `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&loop=1`;
-                    return { embedUrl };
-                }
-
-                if (videoId && /^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
                     return {
-                        embedUrl: `https://www.youtube.com/embed/${videoId}?loop=1&playlist=${videoId}`
+                        embedUrl: videoId
+                            ? `https://www.youtube.com/embed/${videoId}?list=${encodeURIComponent(listId)}&loop=1`
+                            : `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&loop=1`
                     };
                 }
-
+                if (videoId && /^[a-zA-Z0-9_-]{6,20}$/.test(videoId)) {
+                    return { embedUrl: `https://www.youtube.com/embed/${videoId}?loop=1&playlist=${videoId}` };
+                }
                 return null;
             } catch (e) {
                 return null;
@@ -1460,20 +1363,15 @@
             const nombre = document.getElementById("ytNameInput").value.trim();
             const rawUrl = document.getElementById("ytUrlInput").value.trim();
             const parsed = parseYouTubeUrl(rawUrl);
-
             if (!parsed) {
-                showToast("Usa un enlace válido de canal (/channel/UC...), lista (list=...) o vídeo de YouTube", true);
+                showToast("Usa un enlace válido de YouTube", true);
                 return;
             }
-
             const btn = document.getElementById("saveYtBtn");
             btn.disabled = true;
-
             try {
                 await addDoc(collection(db, "cartelera_canales"), {
-                    name: nombre,
-                    url: rawUrl,
-                    embedUrl: parsed.embedUrl,
+                    name: nombre, url: rawUrl, embedUrl: parsed.embedUrl,
                     createdAtMillis: Date.now(),
                     createdAt: serverTimestamp()
                 });
@@ -1481,7 +1379,7 @@
                 showToast(`"${nombre}" guardado en YouTube`);
             } catch (error) {
                 console.error("Error guardando YouTube:", error);
-                showToast("Error al guardar el canal o vídeo", true);
+                showToast("Error al guardar el canal", true);
             } finally {
                 btn.disabled = false;
             }
@@ -1490,15 +1388,9 @@
         window.emitYoutubeNow = async function (channelId) {
             const channel = allCanales.find(c => c.id === channelId);
             if (!channel) return;
-
             try {
                 await setDoc(doc(db, "cartelera_estado", "actual"), {
-                    activo: true,
-                    tipo: "youtube",
-                    refId: channel.id,
-                    titulo: channel.name,
-                    embedUrl: channel.embedUrl,
-                    updatedAt: serverTimestamp()
+                    activo: true, tipo: "youtube", refId: channel.id, titulo: channel.name, embedUrl: channel.embedUrl, updatedAt: serverTimestamp()
                 });
                 showToast(`¡Emitiendo "${channel.name}" en pantalla!`);
             } catch (error) {
@@ -1508,30 +1400,20 @@
         };
 
         window.requestDeleteYoutube = function (channelId) {
-            openConfirmDeleteModal(
-                "¿Eliminar este canal o vídeo de YouTube de tus guardados?",
-                async () => {
-                    if (pinnedState && pinnedState.tipo === "youtube" && pinnedState.refId === channelId) {
-                        await window.stopPinnedBroadcast();
-                    }
-                    await deleteDoc(doc(db, "cartelera_canales", channelId));
-                    showToast("Elemento de YouTube eliminado");
-                }
-            );
+            openConfirmDeleteModal("¿Eliminar este canal o vídeo de YouTube?", async () => {
+                if (pinnedState && pinnedState.tipo === "youtube" && pinnedState.refId === channelId) await window.stopPinnedBroadcast();
+                await deleteDoc(doc(db, "cartelera_canales", channelId));
+                showToast("Elemento eliminado");
+            });
         };
 
         function renderSavedYoutubeList() {
             document.getElementById("youtubeCountBadge").textContent = allCanales.length;
             const container = document.getElementById("savedYoutubeList");
-
             if (allCanales.length === 0) {
-                container.innerHTML = `
-                    <div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">
-                        No tienes canales ni vídeos guardados todavía. Añade arriba el canal de Punto Vuela Isla Mayor o una lista de reproducción.
-                    </div>`;
+                container.innerHTML = `<div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">No tienes canales ni vídeos guardados.</div>`;
                 return;
             }
-
             container.innerHTML = allCanales.map((ch) => {
                 const isLive = pinnedState && pinnedState.activo === true && pinnedState.tipo === "youtube" && pinnedState.refId === ch.id;
                 return `
@@ -1543,33 +1425,18 @@
                             </div>
                             <p class="text-[11px] text-gray-500 truncate mt-0.5">${escapeHtml(ch.url)}</p>
                         </div>
-
                         <div class="flex items-center gap-2 shrink-0">
-                            ${isLive ? `
-                                <button type="button" onclick="stopPinnedBroadcast()" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm">
-                                    <i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i>
-                                    <span>Detener</span>
-                                </button>
-                            ` : `
-                                <button type="button" onclick="emitYoutubeNow('${ch.id}')" class="flex-1 sm:flex-initial py-2.5 px-4 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] border border-[#111111] font-display font-extrabold text-xs uppercase flex items-center justify-center gap-1.5 shadow-sm">
-                                    <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-                                    <span>Emitir Ahora</span>
-                                </button>
-                            `}
-                            <button type="button" onclick="requestDeleteYoutube('${ch.id}')" title="Eliminar" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200">
-                                <i data-lucide="trash-2" class="w-4 h-4"></i>
-                            </button>
+                            ${isLive
+                                ? `<button type="button" onclick="stopPinnedBroadcast()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-xs uppercase flex items-center gap-1.5"><i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i><span>Detener</span></button>`
+                                : `<button type="button" onclick="emitYoutubeNow('${ch.id}')" class="py-2.5 px-4 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] border border-[#111111] font-display font-extrabold text-xs uppercase flex items-center gap-1.5"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i><span>Emitir Ahora</span></button>`}
+                            <button type="button" onclick="requestDeleteYoutube('${ch.id}')" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </div>
-                    </div>
-                `;
+                    </div>`;
             }).join("");
-
             refreshLucideIcons();
         }
 
-        // =====================================================================
-        // AUTENTICACIÓN GOOGLE ESTRICTA (islamayor.pv@gmail.com)
-        // =====================================================================
+        // --- AUTENTICACIÓN ---
         window.openAdminGate = function () {
             if (currentUser && (currentUser.email || "").toLowerCase() === AUTHORIZED_EMAIL) {
                 document.getElementById("adminPanel").classList.remove("hidden");
@@ -1584,79 +1451,37 @@
         };
 
         function showLoginModalError(title, htmlMessage) {
-            const errBox = document.getElementById("loginErrorBox");
             document.getElementById("loginModal").classList.remove("hidden");
             document.getElementById("loginErrorTitle").textContent = title;
             document.getElementById("loginErrorMessage").innerHTML = htmlMessage;
-            errBox.classList.remove("hidden");
-        }
-
-        function handleAuthError(error) {
-            if (!error) return;
-            console.error("Error de autenticación:", error);
-            const currentHost = window.location.hostname || window.location.origin;
-
-            if (error.code === "auth/unauthorized-domain") {
-                showLoginModalError(
-                    "Dominio no autorizado en Firebase",
-                    `Añade el dominio <code class="px-1.5 py-0.5 bg-red-100 rounded font-bold">${escapeHtml(currentHost)}</code> en <strong>Firebase Console &gt; Authentication &gt; Settings &gt; Authorized domains</strong>.`
-                );
-            } else if (error.code === "auth/popup-closed-by-user") {
-                showLoginModalError(
-                    "Inicio de sesión cancelado",
-                    "Se cerró la ventana de Google antes de completar el acceso."
-                );
-            } else {
-                showLoginModalError(
-                    "Error al conectar con Google",
-                    `Detalle técnico: ${escapeHtml(error.code || error.message || "Error desconocido")}`
-                );
-            }
+            document.getElementById("loginErrorBox").classList.remove("hidden");
         }
 
         window.loginWithGoogle = async function () {
-            const errBox = document.getElementById("loginErrorBox");
             const btn = document.getElementById("googleLoginBtn");
-
-            errBox.classList.add("hidden");
+            document.getElementById("loginErrorBox").classList.add("hidden");
             btn.disabled = true;
-
             const provider = new GoogleAuthProvider();
-            provider.setCustomParameters({
-                prompt: "select_account",
-                login_hint: AUTHORIZED_EMAIL
-            });
+            provider.setCustomParameters({ prompt: "select_account", login_hint: AUTHORIZED_EMAIL });
 
             try {
                 const result = await signInWithPopup(auth, provider);
                 const email = (result.user.email || "").toLowerCase();
-
                 if (email !== AUTHORIZED_EMAIL) {
                     await signOut(auth);
-                    currentUser = null;
-                    showLoginModalError(
-                        "Cuenta no autorizada",
-                        `Has iniciado sesión con <strong>${escapeHtml(email)}</strong>, pero el acceso está restringido exclusivamente a <strong>${AUTHORIZED_EMAIL}</strong>.`
-                    );
+                    showLoginModalError("Cuenta no autorizada", `Acceso restringido exclusivamente a <strong>${AUTHORIZED_EMAIL}</strong>.`);
                     return;
                 }
-
                 currentUser = result.user;
                 document.getElementById("adminEmailLabel").textContent = email;
                 closeLoginModal();
                 document.getElementById("adminPanel").classList.remove("hidden");
                 showToast("Sesión de administrador iniciada");
-
             } catch (error) {
-                if (error.code === "auth/popup-blocked" || error.code === "auth/operation-not-supported-in-this-environment") {
-                    try {
-                        await signInWithRedirect(auth, provider);
-                        return;
-                    } catch (redirectError) {
-                        handleAuthError(redirectError);
-                    }
+                if (error.code === "auth/popup-blocked") {
+                    await signInWithRedirect(auth, provider);
                 } else {
-                    handleAuthError(error);
+                    showLoginModalError("Error al conectar con Google", escapeHtml(error.code || error.message));
                 }
             } finally {
                 btn.disabled = false;
@@ -1674,9 +1499,6 @@
             document.getElementById("adminPanel").classList.add("hidden");
         };
 
-        // =====================================================================
-        // GESTIÓN DE PESTAÑAS, MODAL DE BORRADO Y AJUSTES
-        // =====================================================================
         window.switchAdminTab = function (tab) {
             ["carteles", "avisos", "canva", "youtube"].forEach((name) => {
                 const btn = document.getElementById(`tabBtn-${name}`);
@@ -1696,17 +1518,12 @@
         function openConfirmDeleteModal(message, onConfirmCallback) {
             document.getElementById("confirmDeleteMessage").textContent = message;
             pendingDeleteAction = onConfirmCallback;
-            const modal = document.getElementById("confirmDeleteModal");
-            modal.classList.remove("hidden");
-
+            document.getElementById("confirmDeleteModal").classList.remove("hidden");
             const execBtn = document.getElementById("confirmDeleteExecuteBtn");
             execBtn.onclick = async () => {
                 execBtn.disabled = true;
                 try {
                     if (pendingDeleteAction) await pendingDeleteAction();
-                } catch (e) {
-                    console.error("Error al eliminar:", e);
-                    showToast("No se pudo eliminar el elemento", true);
                 } finally {
                     execBtn.disabled = false;
                     closeConfirmDeleteModal();
@@ -1724,17 +1541,17 @@
             localStorage.setItem("pv_islamayor_rotation_sec", String(sec));
             updateRotationButtonsUI();
             restartCarouselTimer();
-
             try {
                 await setDoc(doc(db, "cartelera_config", "general"), { rotationSeconds: sec }, { merge: true });
-                showToast(`Carrusel configurado a ${sec} segundos`);
+                showToast(`Carrusel configurado a ${sec}s`);
             } catch (err) {
-                showToast(`Carrusel fijado en ${sec}s en este dispositivo`);
+                showToast(`Carrusel fijado en ${sec}s en local`);
             }
         };
 
         function updateRotationButtonsUI() {
-            document.getElementById("footerIntervalLabel").textContent = `Carrusel: ${rotationSeconds}s`;
+            const label = document.getElementById("footerIntervalLabel");
+            if (label) label.textContent = `Carrusel: ${rotationSeconds}s`;
             document.querySelectorAll(".rotation-opt-btn").forEach((btn) => {
                 const val = Number(btn.getAttribute("data-sec"));
                 if (val === rotationSeconds) {
@@ -1762,17 +1579,13 @@
         function showToast(message, isError = false) {
             const banner = document.getElementById("toastBanner");
             const iconWrap = document.getElementById("toastIconWrap");
-            const text = document.getElementById("toastText");
-
-            text.textContent = message;
+            document.getElementById("toastText").textContent = message;
             iconWrap.innerHTML = isError
                 ? `<i data-lucide="alert-circle" class="w-5 h-5 text-red-400"></i>`
                 : `<i data-lucide="check-circle" class="w-5 h-5 text-[#F3D54E]"></i>`;
             refreshLucideIcons();
-
             banner.classList.remove("hidden");
             banner.classList.add("flex");
-
             clearTimeout(window._toastTimer);
             window._toastTimer = setTimeout(() => {
                 banner.classList.add("hidden");
@@ -1785,6 +1598,73 @@
             div.textContent = str;
             return div.innerHTML;
         }
+
+        // =====================================================================
+        // ARRANQUE INICIAL Y ESCUCHAS EN TIEMPO REAL DE FIRESTORE
+        // =====================================================================
+        function initApp() {
+            refreshLucideIcons();
+            updateClock();
+            setInterval(updateClock, 1000);
+            updateRotationButtonsUI();
+            updateDisplayStage(true);
+            renderActiveNoticesBanner();
+
+            onAuthStateChanged(auth, (user) => {
+                if (user && (user.email || "").toLowerCase() === AUTHORIZED_EMAIL) {
+                    currentUser = user;
+                    document.getElementById("adminEmailLabel").textContent = user.email;
+                } else {
+                    currentUser = null;
+                }
+            });
+
+            onSnapshot(collection(db, "cartelera_fotos"), (snap) => {
+                allFotos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                setSyncBadge("live", "En directo");
+                updateDisplayStage();
+                updateAdminAllViews();
+            }, (err) => {
+                console.error("Error leyendo fotos:", err);
+                setSyncBadge("error", "Error de red");
+            });
+
+            onSnapshot(collection(db, "cartelera_avisos"), (snap) => {
+                allAvisos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                renderActiveNoticesBanner();
+                renderAdminNoticesList();
+            });
+
+            onSnapshot(collection(db, "cartelera_canva"), (snap) => {
+                allCanva = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                renderSavedCanvaList();
+            });
+
+            onSnapshot(collection(db, "cartelera_canales"), (snap) => {
+                allCanales = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
+                renderSavedYoutubeList();
+            });
+
+            onSnapshot(doc(db, "cartelera_estado", "actual"), (docSnap) => {
+                pinnedState = docSnap.exists() ? docSnap.data() : null;
+                updateDisplayStage();
+                updateAdminAllViews();
+            });
+
+            onSnapshot(doc(db, "cartelera_config", "general"), (docSnap) => {
+                if (docSnap.exists() && docSnap.data().rotationSeconds) {
+                    rotationSeconds = Number(docSnap.data().rotationSeconds);
+                    updateRotationButtonsUI();
+                    restartCarouselTimer();
+                }
+            });
+        }
+
+        initApp();
     </script>
 </body>
 </html>
