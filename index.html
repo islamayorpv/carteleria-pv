@@ -428,7 +428,8 @@
                         </div>
                         <div>
                             <label for="noticeBodyInput" class="block text-sm font-bold text-[#111111] mb-1.5">Mensaje en pantalla *</label>
-                            <textarea id="noticeBodyInput" rows="2" required maxlength="220" placeholder="Ej: Salgo a desayunar, vuelvo en 20 minutos. Disculpen las molestias." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm leading-relaxed"></textarea>
+                            <textarea id="noticeBodyInput" rows="3" required maxlength="220" placeholder="Ej: Salgo a desayunar,&#10;vuelvo en 20 minutos.&#10;Disculpen las molestias." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm leading-relaxed"></textarea>
+                            <p class="text-[11px] text-gray-500 mt-1">Los saltos de línea (Enter) se respetarán tal cual en la pantalla.</p>
                         </div>
                         <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-[#F7F7F5] border border-gray-200 cursor-pointer select-none">
                             <input id="noticeActiveImmediatelyInput" type="checkbox" checked class="w-5 h-5 accent-[#111111] rounded">
@@ -446,15 +447,15 @@
                     <div id="quickPresetsBox" class="bg-white p-5 rounded-3xl border-2 border-dashed border-[#111111]/30 space-y-3">
                         <p class="font-display font-bold text-xs uppercase tracking-wider text-gray-600">Añadir plantillas habituales en 1 toque:</p>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                            <button type="button" onclick="createPresetNotice('Pausa Desayuno', 'Salgo a desayunar, vuelvo en 20 minutos. Disculpen las molestias.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
+                            <button type="button" onclick="createPresetNotice('Pausa Desayuno', 'Salgo a desayunar,\nvuelvo en 20 minutos.\nDisculpen las molestias.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
                                 <span class="block text-xs font-extrabold text-[#111111]">+ Salgo a desayunar</span>
                                 <span class="block text-[11px] text-gray-600 truncate">Vuelvo en 20 min</span>
                             </button>
-                            <button type="button" onclick="createPresetNotice('En Reunión / Gestión', 'Me encuentro realizando una gestión externa o reunión. Volveré enseguida.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
+                            <button type="button" onclick="createPresetNotice('En Reunión / Gestión', 'Me encuentro realizando una gestión externa o reunión.\nVolveré enseguida.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
                                 <span class="block text-xs font-extrabold text-[#111111]">+ En gestión externa</span>
                                 <span class="block text-[11px] text-gray-600 truncate">Reunión / Visita</span>
                             </button>
-                            <button type="button" onclick="createPresetNotice('Horario de Atención', 'Lunes a Viernes de 09:00 a 14:00 h · Martes y Jueves tardes de 16:30 a 19:00 h.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
+                            <button type="button" onclick="createPresetNotice('Horario de Atención', 'Lunes a Viernes de 09:00 a 14:00 h\nMartes y Jueves tardes de 16:30 a 19:00 h.')" class="p-3 rounded-xl bg-[#F7F7F5] hover:bg-[#F3D54E] border border-gray-300 text-left transition-colors">
                                 <span class="block text-xs font-extrabold text-[#111111]">+ Horario de atención</span>
                                 <span class="block text-[11px] text-gray-600 truncate">Mañanas y tardes</span>
                             </button>
@@ -821,7 +822,7 @@
                         <h3 class="font-display font-black text-xl text-[#111111] uppercase leading-tight mb-2">
                             Centro Abierto
                         </h3>
-                        <p class="text-sm font-medium text-[#111111]/90 leading-relaxed">
+                        <p class="text-sm font-medium text-[#111111]/90 leading-relaxed whitespace-pre-line">
                             Activa cualquier aviso desde el panel Admin en tu móvil para mostrarlo aquí.
                         </p>
                     </article>
@@ -829,7 +830,7 @@
                         <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
                             Información
                         </span>
-                        <p class="text-sm font-medium text-gray-600 leading-relaxed">
+                        <p class="text-sm font-medium text-gray-600 leading-relaxed whitespace-pre-line">
                             Espacio reservado para tu segundo aviso destacado.
                         </p>
                     </article>
@@ -850,7 +851,7 @@
                             <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
                                 Punto Vuela Isla Mayor
                             </span>
-                            <p class="text-sm font-medium text-gray-500 leading-relaxed">
+                            <p class="text-sm font-medium text-gray-500 leading-relaxed whitespace-pre-line">
                                 Puedes activar un segundo aviso desde el panel Admin.
                             </p>
                         </article>
@@ -862,9 +863,7 @@
                         <span class="self-start inline-block px-3 py-1 rounded-full bg-[#111111] text-[#F3D54E] font-display font-extrabold text-[11px] uppercase tracking-wider mb-3">
                             ${escapeHtml(aviso.titulo || "Aviso")}
                         </span>
-                        <p class="font-display font-extrabold text-lg sm:text-xl text-[#111111] leading-snug break-words">
-                            ${escapeHtml(aviso.mensaje || "")}
-                        </p>
+                        <p class="font-display font-extrabold text-lg sm:text-xl text-[#111111] leading-snug break-words whitespace-pre-line">${escapeHtml(aviso.mensaje || "")}</p>
                     </article>
                 `;
             }).join("");
@@ -1214,7 +1213,7 @@
                             <div class="min-w-0">
                                 <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded mb-1 ${isOn ? "bg-[#111111] text-[#F3D54E]" : "bg-gray-200 text-gray-600"}">${isOn ? "Visible en pantalla ahora" : "Guardado (apagado)"}</span>
                                 <h5 class="font-display font-extrabold text-base text-[#111111]">${escapeHtml(aviso.titulo || "Aviso")}</h5>
-                                <p class="text-xs sm:text-sm text-gray-700 mt-0.5">${escapeHtml(aviso.mensaje || "")}</p>
+                                <p class="text-xs sm:text-sm text-gray-700 mt-0.5 whitespace-pre-line">${escapeHtml(aviso.mensaje || "")}</p>
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <button type="button" onclick="editNotice('${aviso.id}')" class="p-2 rounded-xl bg-gray-100 hover:bg-[#F3D54E] text-[#111111]"><i data-lucide="pencil" class="w-4 h-4"></i></button>
