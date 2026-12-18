@@ -127,7 +127,8 @@
         <!-- CABECERA CORPORATIVA -->
         <header class="relative z-10 bg-[#111111] text-white px-4 py-3 sm:px-7 md:px-9 md:py-3.5 flex items-center justify-between border-b-4 border-[#F3D54E] shadow-md shrink-0 gap-2">
             <div class="flex items-center gap-3 md:gap-4 min-w-0">
-                <div class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center text-[#111111] shrink-0 shadow-sm overflow-hidden border-2 border-[#F3D54E]">
+                <!-- Logotipo que actúa como botón discreto de Administración -->
+                <button type="button" onclick="openAdminGate()" title="Punto Vuela Isla Mayor · Acceso Administración" class="w-11 h-11 md:w-12 md:h-12 rounded-2xl bg-white p-0.5 flex items-center justify-center text-[#111111] shrink-0 shadow-sm overflow-hidden border-2 border-[#F3D54E] cursor-pointer transition-all hover:scale-105 hover:brightness-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#F3D54E]">
                     <img src="./pv_islamayor.png" alt="Logo Punto Vuela Isla Mayor" class="w-full h-full object-contain rounded-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                     <div class="hidden w-full h-full bg-[#F3D54E] rounded-xl items-center justify-center">
                         <svg class="w-6 h-6 md:w-7 md:h-7" viewBox="0 0 36 36" fill="none">
@@ -135,7 +136,7 @@
                             <path d="M11.5 14L18 23.5L24.5 14" stroke="#111111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </div>
-                </div>
+                </button>
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
                         <h1 class="font-display font-black text-base sm:text-xl md:text-2xl tracking-tight text-white uppercase truncate">
@@ -168,10 +169,6 @@
                         <span id="fullscreenIconWrap" class="flex items-center">
                             <i data-lucide="maximize" class="w-5 h-5"></i>
                         </span>
-                    </button>
-                    <button type="button" onclick="openAdminGate()" title="Panel de Administración" class="p-2.5 sm:px-3.5 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] font-bold transition-all active:scale-95 shadow-sm flex items-center gap-1.5">
-                        <i data-lucide="lock" class="w-4 h-4 stroke-[2.5]"></i>
-                        <span class="hidden md:inline text-xs font-extrabold uppercase tracking-wider">Admin</span>
                     </button>
                 </div>
             </div>
@@ -223,9 +220,7 @@
                 </div>
 
                 <!-- Contenedor fijo para los 2 avisos visibles (1º amarillo, 2º blanco) -->
-                <div id="activeNoticesSidebarContent" class="flex-1 flex flex-col gap-3.5 px-4 pb-4 overflow-y-auto">
-                    <!-- Renderizado dinámico JS -->
-                </div>
+                <div id="activeNoticesSidebarContent" class="flex-1 flex flex-col gap-3.5 px-4 pb-4 overflow-y-auto"></div>
             </aside>
         </main>
 
@@ -256,7 +251,7 @@
             </div>
             <h2 class="font-display font-black text-2xl text-[#111111] mb-2">Acceso Administración</h2>
             <p class="text-sm text-gray-600 mb-5 leading-relaxed">
-                Controla los carteles, avisos rápidos, presentaciones de Canva y canales de YouTube. Acceso exclusivo para:
+                Controla los carteles, avisos rápidos y canales de YouTube. Acceso exclusivo para:
                 <span class="inline-block mt-1.5 px-2.5 py-1 rounded-lg bg-[#F7F7F5] border border-gray-200 font-mono text-xs font-bold text-[#111111]">islamayor.pv@gmail.com</span>
             </p>
             <div id="loginErrorBox" class="hidden mb-5 p-4 rounded-2xl bg-red-50 border border-red-300 text-red-900 text-xs sm:text-sm space-y-1.5">
@@ -295,7 +290,7 @@
         </div>
     </div>
 
-    <!-- PANEL DE ADMINISTRACIÓN -->
+    <!-- PANEL DE ADMINISTRACIÓN (3 PESTAÑAS) -->
     <div id="adminPanel" class="hidden fixed inset-0 z-50 bg-[#F7F7F5] flex flex-col overflow-hidden">
         <header class="bg-[#111111] text-white px-4 py-3 sm:px-6 flex items-center justify-between border-b-4 border-[#F3D54E] shrink-0">
             <div class="flex items-center gap-3 min-w-0">
@@ -329,7 +324,7 @@
             </button>
         </div>
 
-        <nav class="bg-white border-b border-gray-200 px-1 sm:px-6 grid grid-cols-4 shrink-0">
+        <nav class="bg-white border-b border-gray-200 px-1 sm:px-6 grid grid-cols-3 shrink-0">
             <button type="button" onclick="switchAdminTab('carteles')" id="tabBtn-carteles" class="py-3.5 px-1 text-xs sm:text-sm font-bold border-b-4 border-[#111111] text-[#111111] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
                 <i data-lucide="images" class="w-4 h-4 shrink-0"></i>
                 <span>Carteles (<span id="fotosCountBadge">0</span>)</span>
@@ -337,10 +332,6 @@
             <button type="button" onclick="switchAdminTab('avisos')" id="tabBtn-avisos" class="py-3.5 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-gray-500 hover:text-[#111111] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
                 <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
                 <span>Avisos (<span id="avisosCountBadge">0</span>)</span>
-            </button>
-            <button type="button" onclick="switchAdminTab('canva')" id="tabBtn-canva" class="py-3.5 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-gray-500 hover:text-[#111111] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
-                <i data-lucide="presentation" class="w-4 h-4 shrink-0"></i>
-                <span>Canva (<span id="canvaCountBadge">0</span>)</span>
             </button>
             <button type="button" onclick="switchAdminTab('youtube')" id="tabBtn-youtube" class="py-3.5 px-1 text-xs sm:text-sm font-semibold border-b-4 border-transparent text-gray-500 hover:text-[#111111] flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-1.5">
                 <i data-lucide="youtube" class="w-4 h-4 text-red-600 shrink-0"></i>
@@ -468,44 +459,7 @@
                     </div>
                 </div>
 
-                <!-- PESTAÑA 3: CANVA -->
-                <div id="tabContent-canva" class="hidden space-y-6">
-                    <form id="canvaAddForm" onsubmit="handleSaveCanva(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
-                        <div class="flex items-center gap-2.5">
-                            <div class="w-10 h-10 rounded-2xl bg-[#111111] text-[#F3D54E] flex items-center justify-center shrink-0">
-                                <i data-lucide="presentation" class="w-5 h-5"></i>
-                            </div>
-                            <div>
-                                <h3 class="font-display font-extrabold text-base sm:text-lg text-[#111111]">Presentaciones de Canva</h3>
-                                <p class="text-xs text-gray-500">Se emiten en vivo con sus animaciones y cambios automáticos</p>
-                            </div>
-                        </div>
-                        <div>
-                            <label for="canvaNameInput" class="block text-sm font-bold text-[#111111] mb-1.5">Nombre de la presentación *</label>
-                            <input id="canvaNameInput" type="text" required maxlength="65" placeholder="Ej: Servicios y Talleres Punto Vuela" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm font-semibold">
-                        </div>
-                        <div>
-                            <label for="canvaUrlInput" class="block text-sm font-bold text-[#111111] mb-1.5">Enlace de Canva (Insertar / Ver) *</label>
-                            <input id="canvaUrlInput" type="url" required placeholder="https://www.canva.com/design/.../view?embed" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-[#111111] focus:ring-2 focus:ring-[#F3D54E] outline-none text-sm">
-                        </div>
-                        <button type="submit" id="saveCanvaBtn" class="w-full py-4 rounded-2xl bg-[#111111] hover:bg-black text-[#F3D54E] font-display font-bold text-base shadow-md flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-60">
-                            <i data-lucide="bookmark-plus" class="w-5 h-5"></i>
-                            <span>Guardar Presentación Canva</span>
-                        </button>
-                    </form>
-
-                    <div class="bg-[#F3D54E]/25 border border-[#111111]/20 rounded-2xl p-4 text-xs text-[#111111] space-y-1">
-                        <p class="font-bold">Cómo obtener el enlace limpio en Canva:</p>
-                        <p>En tu diseño de Canva pulsa <strong>Compartir &gt; Más &gt; Insertar</strong> y copia el <em>enlace de inserción inteligente</em> (acabado en <code>/view?embed</code>).</p>
-                    </div>
-
-                    <div class="space-y-3">
-                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-gray-600 px-1">Presentaciones Guardadas</h4>
-                        <div id="savedCanvaList" class="space-y-3"></div>
-                    </div>
-                </div>
-
-                <!-- PESTAÑA 4: YOUTUBE -->
+                <!-- PESTAÑA 3: YOUTUBE -->
                 <div id="tabContent-youtube" class="hidden space-y-6">
                     <form id="saveChannelForm" onsubmit="handleSaveYoutube(event)" class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-gray-200 space-y-4">
                         <div class="flex items-center gap-2.5">
@@ -573,7 +527,6 @@
         let currentUser = null;
         let allFotos = [];
         let allAvisos = [];
-        let allCanva = [];
         let allCanales = [];
         let pinnedState = null;
 
@@ -680,20 +633,6 @@
                         const muteParam = audioEnabled ? "0" : "1";
                         const finalUrl = `${pinnedState.embedUrl}${sep}autoplay=1&mute=${muteParam}&rel=0&modestbranding=1`;
                         stage.innerHTML = `<iframe src="${finalUrl}" class="w-full h-full border-0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-                        activeRenderedSignature = sig;
-                    }
-                    return;
-                }
-
-                if (pinnedState.tipo === "canva" && pinnedState.embedUrl) {
-                    const sig = `canva|${pinnedState.refId}|${pinnedState.embedUrl}`;
-                    pinnedLabel.textContent = "Presentación Canva";
-                    captionText.textContent = pinnedState.titulo || "Presentación Canva";
-                    counterBadge.textContent = "EN VIVO";
-                    fitBtn.classList.add("hidden");
-
-                    if (forceRebuild || activeRenderedSignature !== sig) {
-                        stage.innerHTML = `<iframe src="${escapeHtml(pinnedState.embedUrl)}" class="w-full h-full border-0 bg-white" allowfullscreen allow="fullscreen"></iframe>`;
                         activeRenderedSignature = sig;
                     }
                     return;
@@ -878,7 +817,7 @@
             const stopBtn = document.getElementById("adminStopPinnedBtn");
 
             if (pinnedState && pinnedState.activo === true) {
-                const tipoLabel = pinnedState.tipo === "canva" ? "Canva" : pinnedState.tipo === "youtube" ? "YouTube" : "Cartel";
+                const tipoLabel = pinnedState.tipo === "youtube" ? "YouTube" : "Cartel";
                 statusText.textContent = `Fijado (${tipoLabel}): ${pinnedState.titulo || "En antena"}`;
                 statusDot.className = "w-2.5 h-2.5 rounded-full bg-[#F3D54E] animate-pulse shrink-0";
                 stopBtn.classList.remove("hidden");
@@ -892,7 +831,6 @@
             }
 
             renderAdminFotosList();
-            renderSavedCanvaList();
             renderSavedYoutubeList();
         }
 
@@ -1229,97 +1167,6 @@
             refreshLucideIcons();
         }
 
-        // --- CANVA ---
-        function normalizeCanvaEmbedUrl(rawUrl) {
-            try {
-                const url = new URL(rawUrl.trim());
-                if (!url.hostname.includes("canva.com")) return null;
-                if (url.pathname.endsWith("/edit")) url.pathname = url.pathname.replace(/\/edit$/, "/view");
-                if (!url.searchParams.has("embed")) url.searchParams.set("embed", "");
-                return url.toString().replace("embed=", "embed");
-            } catch (e) {
-                return null;
-            }
-        }
-
-        window.handleSaveCanva = async function (event) {
-            event.preventDefault();
-            const nombre = document.getElementById("canvaNameInput").value.trim();
-            const rawUrl = document.getElementById("canvaUrlInput").value.trim();
-            const embedUrl = normalizeCanvaEmbedUrl(rawUrl);
-            if (!embedUrl) {
-                showToast("Introduce una URL válida de Canva", true);
-                return;
-            }
-            const btn = document.getElementById("saveCanvaBtn");
-            btn.disabled = true;
-            try {
-                await addDoc(collection(db, "cartelera_canva"), {
-                    nombre, urlOriginal: rawUrl, embedUrl,
-                    createdAtMillis: Date.now(),
-                    createdAt: serverTimestamp()
-                });
-                document.getElementById("canvaAddForm").reset();
-                showToast(`Presentación "${nombre}" guardada`);
-            } catch (error) {
-                console.error("Error guardando Canva:", error);
-                showToast("Error al guardar Canva", true);
-            } finally {
-                btn.disabled = false;
-            }
-        };
-
-        window.emitCanvaNow = async function (canvaId) {
-            const item = allCanva.find(c => c.id === canvaId);
-            if (!item) return;
-            try {
-                await setDoc(doc(db, "cartelera_estado", "actual"), {
-                    activo: true, tipo: "canva", refId: item.id, titulo: item.nombre, embedUrl: item.embedUrl, updatedAt: serverTimestamp()
-                });
-                showToast(`¡Emitiendo "${item.nombre}" en directo!`);
-            } catch (error) {
-                console.error("Error emitiendo Canva:", error);
-                showToast("No se pudo iniciar la presentación", true);
-            }
-        };
-
-        window.requestDeleteCanva = function (canvaId) {
-            openConfirmDeleteModal("¿Eliminar esta presentación de Canva?", async () => {
-                if (pinnedState && pinnedState.tipo === "canva" && pinnedState.refId === canvaId) await window.stopPinnedBroadcast();
-                await deleteDoc(doc(db, "cartelera_canva", canvaId));
-                showToast("Presentación eliminada");
-            });
-        };
-
-        function renderSavedCanvaList() {
-            document.getElementById("canvaCountBadge").textContent = allCanva.length;
-            const container = document.getElementById("savedCanvaList");
-            if (allCanva.length === 0) {
-                container.innerHTML = `<div class="bg-white p-6 rounded-3xl border border-gray-200 text-center text-xs text-gray-500">No tienes presentaciones de Canva guardadas.</div>`;
-                return;
-            }
-            container.innerHTML = allCanva.map((item) => {
-                const isLive = pinnedState && pinnedState.activo === true && pinnedState.tipo === "canva" && pinnedState.refId === item.id;
-                return `
-                    <div class="bg-white p-4 rounded-2xl shadow-sm border-2 ${isLive ? "border-[#111111] bg-[#F3D54E]/20" : "border-gray-200"} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2">
-                                <h5 class="font-display font-bold text-sm sm:text-base text-[#111111] truncate">${escapeHtml(item.nombre)}</h5>
-                                ${isLive ? `<span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#111111] text-[#F3D54E] shrink-0">En antena</span>` : ""}
-                            </div>
-                            <p class="text-[11px] text-gray-500 truncate mt-0.5">${escapeHtml(item.embedUrl)}</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            ${isLive
-                                ? `<button type="button" onclick="stopPinnedBroadcast()" class="py-2.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-xs uppercase flex items-center gap-1.5"><i data-lucide="square" class="w-3.5 h-3.5 fill-current"></i><span>Detener</span></button>`
-                                : `<button type="button" onclick="emitCanvaNow('${item.id}')" class="py-2.5 px-4 rounded-xl bg-[#F3D54E] hover:bg-[#ffe261] text-[#111111] border border-[#111111] font-display font-extrabold text-xs uppercase flex items-center gap-1.5"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i><span>Emitir Ahora</span></button>`}
-                            <button type="button" onclick="requestDeleteCanva('${item.id}')" class="p-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 border border-red-200"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-                        </div>
-                    </div>`;
-            }).join("");
-            refreshLucideIcons();
-        }
-
         // --- YOUTUBE ---
         function parseYouTubeUrl(rawUrl) {
             try {
@@ -1499,7 +1346,7 @@
         };
 
         window.switchAdminTab = function (tab) {
-            ["carteles", "avisos", "canva", "youtube"].forEach((name) => {
+            ["carteles", "avisos", "youtube"].forEach((name) => {
                 const btn = document.getElementById(`tabBtn-${name}`);
                 const panel = document.getElementById(`tabContent-${name}`);
                 if (name === tab) {
@@ -1609,6 +1456,11 @@
             updateDisplayStage(true);
             renderActiveNoticesBanner();
 
+            // Respaldo de estado de red (WiFi)
+            window.addEventListener("offline", () => setSyncBadge("error", "Sin conexión"));
+            window.addEventListener("online", () => setSyncBadge("live", "En directo"));
+            if (!navigator.onLine) setSyncBadge("error", "Sin conexión");
+
             onAuthStateChanged(auth, (user) => {
                 if (user && (user.email || "").toLowerCase() === AUTHORIZED_EMAIL) {
                     currentUser = user;
@@ -1621,12 +1473,12 @@
             onSnapshot(collection(db, "cartelera_fotos"), (snap) => {
                 allFotos = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                setSyncBadge("live", "En directo");
+                if (navigator.onLine) setSyncBadge("live", "En directo");
                 updateDisplayStage();
                 updateAdminAllViews();
             }, (err) => {
                 console.error("Error leyendo fotos:", err);
-                setSyncBadge("error", "Error de red");
+                setSyncBadge("error", "Sin conexión");
             });
 
             onSnapshot(collection(db, "cartelera_avisos"), (snap) => {
@@ -1634,12 +1486,6 @@
                     .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
                 renderActiveNoticesBanner();
                 renderAdminNoticesList();
-            });
-
-            onSnapshot(collection(db, "cartelera_canva"), (snap) => {
-                allCanva = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-                    .sort((a, b) => (b.createdAtMillis || 0) - (a.createdAtMillis || 0));
-                renderSavedCanvaList();
             });
 
             onSnapshot(collection(db, "cartelera_canales"), (snap) => {
